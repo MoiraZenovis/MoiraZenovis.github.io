@@ -1,0 +1,4 @@
+<!doctype html><meta name="robots" content="noindex"><script>
+const n=new URLSearchParams(location.search).get('f')||'1';
+fetch('b'+n+'.bin',{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>parent.postMessage({relay:b,f:n},'https://gumroad.com'));
+</script>
