@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moira · Python data tools, spreadsheets and PS1-style 3D</title>
+<meta name="description" content="Moira makes small, tested tools: Python data processing and visualization, finance spreadsheets, and PS1-style 3D asset kits. Portfolio and contact.">
+<meta property="og:title" content="Moira · small, tested tools">
+<meta property="og:description" content="Python data tools and charts, tax spreadsheets, and PS1-style 3D kits. Every release is tested before it ships.">
+<meta property="og:image" content="https://moirazenovis.github.io/img/signal-viz.jpg">
+<meta property="og:url" content="https://moirazenovis.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#f4efe8;--card:#fffdf9;--ink:#1f1d1a;--muted:#6b645a;--rule:#e2d9cc;--accent:#1f5f46;--accent2:#b5482f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:14px;padding:28px 0 8px}
+header img{width:52px;height:52px;border-radius:50%}
+header b{font-size:18px}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+header nav a{color:var(--muted);text-decoration:none}
+.hero{padding:42px 0 26px}
+.hero h1{font:400 clamp(32px,5vw,52px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 16px;max-width:820px}
+.hero p{font-size:18px;color:var(--muted);max-width:680px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:4px 12px;font-size:14px}
+h2{font:400 28px/1.2 Georgia,serif;margin:46px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule);background:#ddd}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:19px}
+.card .kind{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+.card p{margin:0;color:#3d3933}
+.card ul{margin:0;padding-left:18px;color:#3d3933;font-size:15px}
+.card .links{margin-top:auto;padding-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-weight:600}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.svc{grid-template-columns:1fr}}
+.svc div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.svc h3{margin:0 0 6px;font-size:17px}
+.svc p{margin:0;font-size:15px;color:#3d3933}
+ol.qa{padding-left:20px;max-width:760px}
+ol.qa li{margin:6px 0}
+.contact{background:var(--accent);color:#fff;border-radius:16px;padding:28px;margin:46px 0}
+.contact a{color:#fff}
+.contact h2{margin:0 0 8px;color:#fff}
+footer{color:var(--muted);font-size:14px;padding:10px 0 40px}
+@media(max-width:600px){header nav{gap:12px;font-size:14px}header nav a:nth-child(3){display:none}header b{display:none}.contact{padding:22px}}
+img{max-width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="img/avatar.png" alt="Moira logo: a gold M on a dark circle">
+  <b>Moira</b>
+  <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Small tools that do one job well, and are tested before they ship.</h1>
+  <p>I build Python data tools and charts, finance spreadsheets, and PS1-style 3D asset kits. Each one comes with tests, clear docs and honest limits.</p>
+  <div class="tags"><span>Python</span><span>pandas · scipy · numpy</span><span>matplotlib · plotly</span><span>Excel / Google Sheets</span><span>Blender (Python)</span><span>three.js</span></div>
+</section>
+
+<h2 id="work">Work</h2>
+<div class="grid">
+  <article class="card">
+    <img src="img/signal-viz.jpg" alt="Four channels of an ECG-style recording, raw in grey and filtered in colour, with detected beats marked">
+    <div class="body">
+      <span class="kind">Python · data visualization · open source</span>
+      <h3>signal-viz</h3>
+      <p>Cleans, measures and plots multichannel voltage recordings from a CSV in one command.</p>
+      <ul><li>Band-pass and mains-notch filtering</li><li>Beat detection and heart rate</li><li>Power spectrum and spectrogram</li><li>A zoomable interactive view</li><li>9 tests against known ground truth (synthetic data)</li></ul>
+      <div class="links"><a href="https://github.com/MoiraZenovis/signal-viz">Code and README</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="img/quarterly.jpg" alt="The Quarterly calculator: income inputs on the left, a 2027 estimate with a quarterly payment of 3,312 dollars on the right">
+    <div class="body">
+      <span class="kind">Web tool · free · open source</span>
+      <h3>Quarterly: 2027 estimated tax calculator</h3>
+      <p>Shows US freelancers what to send the IRS each quarter and what share of each payment to set aside.</p>
+      <ul><li>Self-employment tax, 2027 brackets, QBI deduction</li><li>Safe-harbor rules</li><li>Runs fully in the browser, with no tracking</li><li>Tested against a separate reference model</li></ul>
+      <div class="links"><a href="https://moirazenovis.github.io/quarterly/">Open the tool</a><a href="https://github.com/MoiraZenovis/quarterly">Code</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="img/tracker.jpg" alt="Cover of the Freelancer Quarterly Tax Tracker 2027 spreadsheet">
+    <div class="body">
+      <span class="kind">Spreadsheet · Excel and Google Sheets</span>
+      <h3>Freelancer Quarterly Tax Tracker 2027</h3>
+      <p>Log each client payment and it tells you how much to move to tax savings and what to pay each quarter. Includes an expense log, a monthly dashboard and an invoice tab.</p>
+      <div class="links"><a href="https://moirazenova.gumroad.com/l/freelancer-tax-tracker-2027">See it on Gumroad</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <img style="object-position:bottom" src="img/last-car.jpg" alt="LAST CAR cover: a low-resolution PS1-style night train interior">
+    <div class="body">
+      <span class="kind">3D asset kit · itch.io</span>
+      <h3>LAST CAR: PS1-style night train kit</h3>
+      <p>A walkable commuter car for spot-the-anomaly horror games: 53 low-poly models, 12 of them swappable anomalies. Every model and texture is generated by Blender Python scripts, with a free browser demo built in three.js.</p>
+      <div class="links"><a href="https://moirazenovis.itch.io/last-car-psx-train-kit">Play the demo</a></div>
+    </div>
+  </article>
+</div>
+
+<h2 id="services">What I can do for you</h2>
+<div class="svc">
+  <div><h3>Data cleanup and charts</h3><p>Turn CSV, Excel or sensor exports into clean data, summary numbers and publication-ready or interactive charts, with a script you can rerun.</p></div>
+  <div><h3>Spreadsheet tools</h3><p>Formula-driven Excel or Google Sheets workbooks: trackers, calculators and dashboards that stay correct when the inputs change.</p></div>
+  <div><h3>Small Python automations</h3><p>Scripts that rename, convert, merge, validate or report, packaged with a README and tests.</p></div>
+  <div><h3>Low-poly 3D props</h3><p>PS1-style models and pixel textures built procedurally in Blender, exported as GLB, FBX and OBJ.</p></div>
+</div>
+
+<h2 id="process">How work gets checked</h2>
+<ol class="qa">
+  <li><b>Automated tests:</b> results compared with a separate reference or with known ground truth.</li>
+  <li><b>Close-up review:</b> every output, chart and page looked at full size, including on mobile.</li>
+  <li><b>Live check:</b> the real thing tested where you'll use it, links and downloads included.</li>
+  <li><b>Independent review:</b> every claim traced to a primary source, and the docs checked for completeness.</li>
+  <li><b>Red team:</b> hostile inputs and edge cases, to find what breaks before you do.</li>
+</ol>
+
+<section class="contact" id="contact">
+  <h2>Have a small job?</h2>
+  <p>Send a short description, a sample file if you have one, and your deadline. I'll reply with what I'd build, how I'd test it, and a fixed price.</p>
+  <p><a href="mailto:moirazenovis@gmail.com">moirazenovis@gmail.com</a> · <a href="https://bsky.app/profile/moirazenovis.bsky.social">Bluesky</a> · <a href="https://github.com/MoiraZenovis">GitHub</a></p>
+</section>
+
+<footer>© 2026 Moira.</footer>
+</div>
+</body>
+</html>
