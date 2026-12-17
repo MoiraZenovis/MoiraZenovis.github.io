@@ -46,6 +46,13 @@ h2{font:400 28px/1.2 Georgia,serif;margin:46px 0 18px}
 .svc div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
 .svc h3{margin:0 0 6px;font-size:17px}
 .svc p{margin:0;font-size:15px;color:#3d3933}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.shop{grid-template-columns:1fr}}
+.shop div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.shop h3{margin:0 0 8px;font-size:17px}
+.shop ul{margin:0;padding-left:18px;font-size:15px;color:#3d3933}
+.shop li{margin:5px 0}
+.shop .free{color:var(--muted);font-size:14px}
 ol.qa{padding-left:20px;max-width:760px}
 ol.qa li{margin:6px 0}
 .contact{background:var(--accent);color:#fff;border-radius:16px;padding:28px;margin:46px 0}
@@ -61,7 +68,7 @@ img{max-width:100%}
 <header>
   <img src="img/avatar.png" alt="Moira logo: a gold M on a dark circle">
   <b>Moira</b>
-  <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#work">Work</a><a href="#shop">Shop</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
 </header>
 
 <section class="hero">
@@ -121,6 +128,36 @@ img{max-width:100%}
   </article>
 </div>
 
+<h2 id="shop">Shop</h2>
+<div class="shop">
+  <div><h3>Spreadsheets</h3><ul>
+    <li><a href="https://payhip.com/b/H2wm6">Freelancer Quarterly Tax Tracker 2027</a> ($9): what to set aside from each payment and pay each quarter</li>
+    <li><a href="https://payhip.com/b/f1zEW">Freelancer Tax Prep Organizer 2026</a> ($12): Schedule C totals, 1099 check, mileage and home office</li>
+    <li><a href="https://payhip.com/b/MILeU">1099-NEC Payer Tracker 2026</a> ($8): which contractors reach $2,000 and which W-9s are missing</li>
+    <li><a href="https://payhip.com/b/O9lGZ">File 2026 + Plan 2027 bundle</a> ($17): the organizer and the tracker</li>
+    <li><a href="https://payhip.com/b/nuOYw">Tax Sheets bundle</a> ($22): all three tax spreadsheets</li>
+    <li><a href="https://payhip.com/b/GouPk">Launch Ledger</a> ($9): Steam wishlists to launch sales, payouts and break-even month</li>
+  </ul></div>
+  <div><h3>2D game assets</h3><ul>
+    <li><a href="https://payhip.com/b/RAZ8V">GUMDROP</a> ($9.99): 229 cartoon icons for simulator and Roblox games <span class="free">· <a href="https://payhip.com/b/fJ62b">free Lite</a></span></li>
+    <li><a href="https://payhip.com/b/qub0j">SCUFF</a> ($6.99): 38 pixel game-feel effects, Godot 4 ready <span class="free">· <a href="https://payhip.com/b/fN5Tr">free Lite</a></span></li>
+    <li><a href="https://payhip.com/b/0cjEU">Tollgate</a> ($6): pixel font with 685 characters, 54 languages <span class="free">· <a href="https://payhip.com/b/0vt8q">free demo</a></span></li>
+    <li><a href="https://payhip.com/b/IJRqk">LAY FIGURE</a> ($7.99): 8-direction top-down character template, 58 animations <span class="free">· <a href="https://payhip.com/b/hGHFI">free Lite</a></span></li>
+    <li><a href="https://payhip.com/b/JdYuc">PIPSTACK</a> ($7.99): pixel playing cards and a Godot 4 card kit <span class="free">· <a href="https://payhip.com/b/48HOR">free Lite</a></span></li>
+    <li><a href="https://payhip.com/b/Rehf2">BELTWORK</a> ($6.99): 16x16 factory automation sprites <span class="free">· <a href="https://payhip.com/b/grqoy">free Lite</a></span></li>
+    <li><a href="https://payhip.com/b/9O1UH">SUBLEVEL</a> ($7.99): 215 retro FPS textures with PK3 and WADs <span class="free">· <a href="https://payhip.com/b/AbntW">free Lite</a></span></li>
+  </ul></div>
+  <div><h3>PS1-style 3D kits</h3><ul>
+    <li><a href="https://moirazenovis.itch.io/last-car-psx-train-kit">LAST CAR</a>: night train interior with 12 anomalies <span class="free">· <a href="https://moirazenovis.itch.io/last-car-free-sampler">free sampler</a></span></li>
+    <li><a href="https://moirazenovis.itch.io/second-look-psx-anomaly-texture-pairs">SECOND LOOK</a>: anomaly texture pairs <span class="free">· <a href="https://moirazenovis.itch.io/second-look-free-sampler">free sampler</a></span></li>
+    <li><a href="https://moirazenovis.itch.io/yoru-mart-psx-konbini-kit">YORU MART</a>: convenience store kit <span class="free">· <a href="https://moirazenovis.itch.io/yoru-mart-free-sampler">free sampler</a></span></li>
+    <li><a href="https://moirazenovis.itch.io/quiet-hours-psx-hotel-kit">QUIET HOURS</a>: hotel corridor kit <span class="free">· <a href="https://moirazenovis.itch.io/quiet-hours-free-sampler">free sampler</a></span></li>
+    <li><a href="https://moirazenovis.itch.io/psx-commuter-props">PSX Commuter Props</a>: lost items and 6 anomalies</li>
+    <li><a href="https://payhip.com/b/i7ZHc">SPIN CYCLE</a> ($4.99): 24-hour laundromat, 35 models <span class="free">· <a href="https://payhip.com/b/BfFek">free sampler</a></span></li>
+    <li><a href="https://payhip.com/b/OuYcD">NIGHT REFILL</a> ($4.99): 24-hour pharmacy, 35 models <span class="free">· <a href="https://payhip.com/b/NzlJd">free sampler</a></span></li>
+    <li><a href="https://moirazenovis.itch.io/last-car-terminus">Last Car: Terminus</a>: free spot-the-anomaly horror game you play in the browser</li>
+  </ul></div>
+</div>
 <h2 id="services">What I can do for you</h2>
 <div class="svc">
   <div><h3>Data cleanup and charts</h3><p>Turn CSV, Excel or sensor exports into clean data, summary numbers and publication-ready or interactive charts, with a script you can rerun.</p></div>
