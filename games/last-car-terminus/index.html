@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Car: Terminus, a free spot-the-difference horror game | Moira</title>
+<meta name="description" content="You are the only passenger on the 23:58. Between stops, the car sometimes changes. Try three stops on this page, then play the full game free in your browser.">
+<link rel="canonical" href="https://moirazenovis.github.io/games/last-car-terminus/">
+<meta property="og:title" content="Last Car: Terminus, a free spot-the-difference horror game">
+<meta property="og:description" content="You are the only passenger on the 23:58. Between stops, the car sometimes changes. Try three stops on this page.">
+<meta property="og:url" content="https://moirazenovis.github.io/games/last-car-terminus/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://moirazenovis.github.io/kits/last-car-terminus/0.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="/favicon.png">
+<style>
+:root{--night:#05070c;--car:#0e121b;--rail:#2a3243;--cream:#e8e0c8;--dim:#a3b2cf;--lamp:#ffa21e;--alarm:#ff7a5c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.65 ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace}
+a{color:var(--lamp)}
+img{display:block;max-width:100%}
+.px{image-rendering:pixelated}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h2{font-size:clamp(25px,4.4vw,38px);line-height:1.2;margin:0 0 18px;text-wrap:balance}
+p{margin:0 0 16px;max-width:62ch}
+
+.line{position:sticky;top:0;z-index:5;background:var(--night);border-bottom:1px solid var(--rail)}
+.line ol{list-style:none;margin:0 auto;padding:12px 20px 10px;max-width:1040px;display:grid;grid-template-columns:repeat(7,1fr)}
+.line li{position:relative;text-align:center;font-size:12px;color:var(--dim)}
+.line li::before{content:"";display:block;width:12px;height:12px;margin:0 auto 5px;border-radius:50%;background:var(--night);border:2px solid #56617a;position:relative;z-index:1}
+.line li+li::after{content:"";position:absolute;top:5px;right:50%;width:100%;height:2px;background:#56617a}
+.line li.on::before{background:var(--lamp);border-color:var(--lamp)}
+.line li.on+li.on::after,.line li.on::after{background:var(--lamp)}
+.line li[aria-current]{color:var(--lamp)}
+
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--night) 6%,rgba(5,7,12,.82) 38%,rgba(5,7,12,0) 78%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:44px}
+.hero h1{margin:0 0 18px;display:flex;flex-direction:column;gap:12px}
+.hero h1 img{height:auto}
+.hero h1 img:first-child{width:min(496px,82vw)}
+.hero h1 img:last-child{width:min(310px,52vw)}
+.hero p{font-size:clamp(18px,2.3vw,21px);max-width:46ch;margin-bottom:24px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:inherit;font-weight:700;display:inline-block;min-height:52px;padding:12px 22px;border:2px solid var(--lamp);background:var(--lamp);color:#1a0f00;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:#ffb950;border-color:#ffb950}
+.btn.quiet{background:transparent;color:var(--cream);border-color:#7b879f}
+.btn.quiet:hover{border-color:var(--cream)}
+.btn.alarm{background:transparent;color:var(--alarm);border-color:var(--alarm)}
+.btn.alarm:hover{background:#2a0f0a}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.small{font-size:14.5px;color:var(--dim)}
+.hero .small{margin:18px 0 0;font-size:14.5px}
+
+section{padding:76px 0}
+.stop{border-top:1px solid var(--rail)}
+
+.game{background:var(--car);border:1px solid var(--rail);display:grid;grid-template-columns:1fr 300px;margin-top:26px}
+.sign{grid-column:1/-1}
+.view{position:relative;aspect-ratio:427/240;background:#000;overflow:hidden}
+.view img{width:100%;height:100%;transition:opacity .45s}
+.view.dark img{opacity:0}
+.sign{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--rail);font-weight:700;color:var(--lamp)}
+.sign span:last-child{color:var(--dim);font-weight:400}
+.ctl{padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid var(--rail)}
+.ctl{user-select:none;-webkit-user-select:none}
+.ctl .acts .btn{flex:1 1 100%;text-align:center}
+
+.half{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.half figure{margin:0;border:1px solid var(--rail)}
+.half figure img{width:100%;height:auto}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px}
+dt{color:var(--lamp);font-weight:700}
+dd{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:52px}
+.end{position:relative;text-align:left;padding:96px 0 110px}
+.end h2{font-size:clamp(28px,5.4vw,50px)}
+footer{border-top:1px solid var(--rail);padding:26px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px}
+footer a{color:var(--dim)}
+
+@media(max-width:760px){
+  body{font-size:16px}
+  section{padding:54px 0}
+  .half,.two{grid-template-columns:1fr;gap:28px}
+  .line ol{padding:11px 10px 9px}
+  .line li{font-size:0}
+  .line li::before{margin-bottom:0}
+  .line li[aria-current]{font-size:12px;white-space:nowrap}
+  .line li[aria-current] b{display:block;margin-top:5px}
+  .line li:first-child[aria-current] b{text-align:left}
+  .line li:last-child[aria-current] b{direction:rtl}
+  .line ol{min-height:46px}
+  .hero{min-height:calc(100svh - 46px)}
+  .hero>img{object-position:58% 0;height:72%}
+  .hero::after{background:linear-gradient(to top,var(--night) 34%,rgba(5,7,12,.7) 56%,rgba(5,7,12,0) 84%)}
+  .game{grid-template-columns:1fr}
+  .ctl{border-left:0;border-top:1px solid var(--rail);min-height:196px}
+  .ctl .acts .btn{flex:1 1 40%;padding-inline:10px}
+  .hero .acts .btn{flex:1 1 100%;text-align:center}
+}
+@media(max-width:760px) and (max-height:700px){.hero::after{background:linear-gradient(to top,var(--night) 46%,rgba(5,7,12,.86) 70%,rgba(5,7,12,0) 96%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view img{transition:none}}
+</style>
+</head>
+<body>
+<nav class="line" aria-label="Line 9">
+<ol>
+<li class="on" aria-current="step"><b>Kitahama</b></li><li><b>Ashgrove</b></li><li><b>Midori-cho</b></li><li><b>Canal St</b></li><li><b>Hollow Bay</b></li><li><b>Okuno</b></li><li><b>Terminus</b></li>
+</ol>
+</nav>
+
+<header class="hero" data-stop="0">
+<img id="top" class="px" src="hero.webp" width="427" height="240" alt="An empty night train car seen from the aisle: blue seats, one orange priority sign, dark windows, and white lights along the ceiling.">
+<div class="wrap">
+<h1><img class="px" src="logo-1.png" width="124" height="20" alt="Last Car:"><img class="px" src="logo-2.png" width="124" height="20" alt="Terminus"></h1>
+<p>It's 23:58 and you are the only passenger. Between stops, the car sometimes changes. Notice it, or start again.</p>
+<div class="acts"><a class="btn" href="https://moirazenovis.itch.io/last-car-terminus">Play free in your browser</a><a class="btn quiet" href="#ride">Try three stops here</a></div>
+<p class="small">No download. Mouse and keyboard, or a touch screen.</p>
+</div>
+</header>
+
+<main>
+<section id="ride" data-stop="1">
+<div class="wrap">
+<h2>Learn the car. Then decide.</h2>
+<p>If nothing has changed, stay on. If anything is different, pull the alarm.</p>
+<div class="game">
+<div class="sign"><span id="where">Before Ashgrove</span><span id="count">Stop 1 of 3</span></div>
+<div class="view" id="view"><img id="pic" class="px" src="priority.webp" width="427" height="240" alt="A red priority seat under an orange sign. A framed notice hangs above it, and a small red box is on the wall beside the end door."></div>
+<div class="ctl">
+<p class="sr" id="seen" aria-live="polite"></p>
+<p id="say" aria-live="polite"></p>
+<div class="acts" id="acts"></div>
+<noscript><p>This part needs JavaScript. The full game is on <a href="https://moirazenovis.itch.io/last-car-terminus">itch.io</a>.</p></noscript>
+</div>
+</div>
+</div>
+</section>
+
+<section class="stop" data-stop="4">
+<div class="wrap half">
+<figure><img class="px" src="shoes.webp" width="214" height="120" loading="lazy" alt="The empty aisle between the blue seats. A pair of shoes stands in the middle of the floor."></figure>
+<div>
+<h2>Some changes are easy to see</h2>
+<p>There are 12 of them, in random order. Some stops have no change at all, and those are the ones that make you doubt yourself.</p>
+<p>Get all six stops right and you reach Terminus. One wrong call puts you back at Kitahama. If you miss a change, the game shows you what it was.</p>
+</div>
+</div>
+</section>
+
+<section class="stop" data-stop="5">
+<div class="wrap two">
+<div>
+<h2>How to ride</h2>
+<dl>
+<dt>WASD, arrows</dt><dd>Walk (left and right arrows turn)</dd>
+<dt>Mouse, drag</dt><dd>Look around</dd>
+<dt>Hold E</dt><dd>Depart, or stay on</dd>
+<dt>Hold Q</dt><dd>Pull the alarm</dd>
+<dt>Touch</dt><dd>Drag to look, buttons to walk and decide</dd>
+</dl>
+</div>
+<div>
+<h2>Before you board</h2>
+<p>The full game has flickering lights and a red alarm flash. You can turn them down with "Reduce flashing" on the title screen. If your device is set to reduce motion, that is already on.</p>
+<p>The car is a real asset kit. If you make games, <a href="/kits/last-car/">LAST CAR has the whole car and all 12 changes</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="stop end" data-stop="6">
+<div class="wrap">
+<h2 id="lastq">Ready for the real train?</h2>
+<p id="last">Six stops, 12 possible changes, and you can walk around.</p>
+<div class="acts"><a class="btn" href="https://moirazenovis.itch.io/last-car-terminus">Play Last Car: Terminus</a></div>
+<p class="small" style="margin-top:18px">Free on itch.io. A careful ride takes a few minutes.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap small"><a href="/">Made by Moira</a><a href="/kits/">Asset kits</a><a href="/work/">Custom work</a></div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// the ride: each stop shows the car before, then after
+var R=[
+ {s:'Ashgrove',a:'priority',b:'priority-2',alt:'A red priority seat under an orange sign. A framed notice hangs above it, and a small red box is on the wall beside the end door.',alt2:'The same red priority seat. The orange sign now has an extra figure, solid black.',why:'The priority seat sign has an extra figure. It is solid black.'},
+ {s:'Midori-cho',a:'quiet',b:'quiet',alt:'A long row of blue seats, ceiling posters on both sides, and hand straps in a line.',alt2:'A long row of blue seats, ceiling posters on both sides, and hand straps in a line.',why:'Nothing changed. That happens too.'},
+ {s:'Canal St',a:'intercom',b:'intercom-2',alt:'The end of the car. A red intercom box hangs on the wall beside a grey door, its handset in place.',alt2:'The end of the car. The red intercom box is still there, but the handset hangs down on its cord.',why:'The intercom handset is hanging off its hook.'}];
+var n=0,right=0,over=false,quiet=0,li=document.querySelectorAll('.line li'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+R.forEach(function(r){new Image().src=r.b+'.webp';new Image().src=r.a+'.webp'});new Image().src='hero-2.webp';
+function btns(list,focus){var box=$('acts');box.textContent='';quiet=Date.now()+500;list.forEach(function(b,i){var e;
+ if(b.href){e=document.createElement('a');e.href=b.href}else{e=document.createElement('button');e.type='button';e.onclick=function(){if(Date.now()>=quiet)b.f()}}
+ e.className='btn '+(b.c||'');e.textContent=b.t;box.appendChild(e);if(focus&&!i)e.focus({preventScroll:true})})}
+function show(src,alt,then){$('view').classList.add('dark');setTimeout(function(){var p=$('pic');p.src=src+'.webp';p.alt=alt;$('view').classList.remove('dark');$('seen').textContent=alt;then()},calm?300:480)}
+function learn(){var r=R[n];$('acts').textContent='';track(true);$('where').textContent='Before '+r.s;$('count').textContent='Stop '+(n+1)+' of 3';
+ show(r.a,r.alt,function(){$('say').textContent="Take a good look. You won't see this view again before you decide.";btns([{t:'Depart',f:depart}],true)})}
+function depart(){var r=R[n];track(true);$('acts').textContent='';$('say').textContent='The doors close.';
+ show(r.b,r.alt2,function(){$('where').textContent=r.s;$('say').textContent='Is it the same car?';btns([{t:'Stay on',c:'quiet',f:function(){call(false)}},{t:'Pull alarm',c:'alarm',f:function(){call(true)}}],true)})}
+function call(alarm){var r=R[n],ok=alarm===(r.a!==r.b);if(ok)right++;
+ $('say').textContent=(ok?'Right. ':'Wrong. ')+r.why;
+ btns([n<2?{t:'Next stop',f:function(){n++;learn()}}:{t:'See how you did',f:done}],true)}
+function done(){over=true;track(true);$('where').textContent='Hollow Bay';$('count').textContent=right+' of 3 right';
+ $('say').textContent=right===3?'Three out of three. The full ride has six stops, and you can walk around.':'In the full game, one wrong call sends you back to the start. You can walk around there, which helps.';
+ btns([{t:'Play the full game',href:'https://moirazenovis.itch.io/last-car-terminus'},{t:'Ride again',c:'quiet',f:function(){n=right=0;over=false;learn()}}],true)}
+$('say').textContent="Take a good look. You won't see this view again before you decide.";btns([{t:'Depart',f:depart}]);quiet=0;
+
+// the line map follows the page
+var stops=[].slice.call(document.querySelectorAll('[data-stop]'));
+function track(ride){var y=innerHeight*.45,cur=stops[0];stops.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=stops[stops.length-1];
+ var k=+cur.dataset.stop;if(!scrollY)k=0;if(k===1||ride===true)k=over?4:n+1; // while someone plays, the map follows the ride
+ li.forEach(function(l,i){l.classList.toggle('on',i<=k);if(i===k)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')})}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
+
+// once the top picture is out of sight, one of its lights turns red
+var top=$('top'),swapped=false;
+function swap(){if(swapped||top.getBoundingClientRect().bottom>=0)return;
+ swapped=true;top.src='hero-2.webp';top.alt+=' One of the ceiling lights now glows red.';
+ $('lastq').textContent='One last thing. Did you notice the picture at the top?';
+ $('last').innerHTML='It has changed since you got on. <a href="#" id="back">Go back and look</a>, or board the real train.';
+ $('back').onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:calm?'auto':'smooth'})}}
+addEventListener('scroll',swap,{passive:true});swap();
+})();
+</script>
+</body>
+</html>
