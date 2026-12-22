@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loupe: Detective Toolkit for Ren&#x27;Py | Moira</title>
+<meta name="description" content="Investigation scenes, a case file, cross-examination, a deduction board and a theory to fill in. Drop-in detective gameplay for Ren&#x27;Py 8.">
+<link rel="canonical" href="https://moirazenovis.github.io/kits/loupe/">
+<meta property="og:title" content="Loupe: Detective Toolkit for Ren&#x27;Py | Moira">
+<meta property="og:description" content="Investigation scenes, a case file, cross-examination, a deduction board and a theory to fill in. Drop-in detective gameplay for Ren&#x27;Py 8.">
+<meta property="og:url" content="https://moirazenovis.github.io/kits/loupe/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://moirazenovis.github.io/kits/loupe/0.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<style>:root{--bg:#f4efe8;--card:#fffdf9;--ink:#1f1d1a;--muted:#6b645a;--rule:#e2d9cc;--accent:#1f5f46;--accent2:#b5482f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:14px;padding:28px 0 8px}
+header img{width:52px;height:52px;border-radius:50%}
+header b{font-size:18px}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+header nav a{color:var(--muted);text-decoration:none}
+.hero{padding:42px 0 26px}
+.hero h1{font:400 clamp(32px,5vw,52px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 16px;max-width:820px}
+.hero p{font-size:18px;color:var(--muted);max-width:680px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:4px 12px;font-size:14px}
+h2{font:400 28px/1.2 Georgia,serif;margin:46px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule);background:#ddd}
+.card img.wide{object-fit:contain;object-position:center;background:#f4eee2}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:19px}
+.card .kind{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+.card p{margin:0;color:#3d3933}
+.card ul{margin:0;padding-left:18px;color:#3d3933;font-size:15px}
+.card .links{margin-top:auto;padding-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-weight:600}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.svc{grid-template-columns:1fr}}
+.svc div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.svc h3{margin:0 0 6px;font-size:17px}
+.svc p{margin:0;font-size:15px;color:#3d3933}
+.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:900px){.shop{grid-template-columns:1fr}}
+.shop div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.shop h3{margin:0 0 8px;font-size:17px}
+.shop ul{margin:0;padding-left:18px;font-size:15px;color:#3d3933}
+.shop li{margin:5px 0}
+.shop .free{color:var(--muted);font-size:14px}
+ol.qa{padding-left:20px;max-width:760px}
+ol.qa li{margin:6px 0}
+.contact{background:var(--accent);color:#fff;border-radius:16px;padding:28px;margin:46px 0}
+.contact a{color:#fff}
+.contact h2{margin:0 0 8px;color:#fff}
+footer{color:var(--muted);font-size:14px;padding:10px 0 40px}
+@media(max-width:600px){header nav{gap:12px;font-size:14px}header nav a:nth-child(3){display:none}header b{display:none}.contact{padding:22px}}
+img{max-width:100%}
+header a.home{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.crumb{font-size:14px;color:var(--muted);margin:18px 0 0}
+.prod h1{font:400 clamp(28px,4vw,42px)/1.15 Georgia,serif;margin:10px 0 12px}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 20px}
+.prod img{display:block;height:auto;border-radius:12px;border:1px solid var(--rule)}
+.buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.buy a{background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
+.buy a.alt{background:var(--card);color:var(--accent);border:1px solid var(--rule)}
+.text{max-width:760px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
+@media(max-width:720px){.shots{grid-template-columns:1fr}}
+.free{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin:26px 0;max-width:760px}
+.free h2{margin:0 0 8px;font-size:22px}
+.card h3 a{color:inherit;text-decoration:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Loupe: Detective Toolkit for Ren'Py", "description": "Investigation scenes, a case file, cross-examination, a deduction board and a theory to fill in. Drop-in detective gameplay for Ren'Py 8.", "url": "https://moirazenovis.github.io/kits/loupe/", "image": ["https://moirazenovis.github.io/kits/loupe/0.jpg", "https://moirazenovis.github.io/kits/loupe/1.jpg", "https://moirazenovis.github.io/kits/loupe/2.jpg", "https://moirazenovis.github.io/kits/loupe/3.jpg", "https://moirazenovis.github.io/kits/loupe/4.jpg"], "brand": {"@type": "Brand", "name": "Moira"}, "offers": [{"@type": "Offer", "price": "7.99", "priceCurrency": "USD", "url": "https://payhip.com/b/8y9bP", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "price": "7.99", "priceCurrency": "USD", "url": "https://ko-fi.com/s/1bee27ad96", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "price": "7.99", "priceCurrency": "USD", "url": "https://moirazenova.gumroad.com/l/jshcel", "availability": "https://schema.org/InStock"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="home" href="/"><img src="/img/avatar.png" alt="Moira logo: a gold M on a dark circle"><b>Moira</b></a>
+  <nav><a href="/kits/">All kits</a><a href="/quarterly/">Tax calculator</a><a href="/#contact">Contact</a></nav>
+</header>
+
+<main class="prod"><p class="crumb"><a href="/">Moira</a> / <a href="/kits/">Kits</a> / Loupe</p>
+<h1>Loupe: Detective Toolkit for Ren&#x27;Py</h1>
+<p class="lead">Investigation scenes, a case file, cross-examination, a deduction board and a theory to fill in. Drop-in detective gameplay for Ren&#x27;Py 8.</p>
+<img src="0.jpg" width="630" height="500" alt="Loupe: Detective Toolkit for Ren&#x27;Py">
+<div class="buy"><a href="https://payhip.com/b/8y9bP">$7.99 on Payhip</a><a class=alt href="https://ko-fi.com/s/1bee27ad96">Ko-fi</a><a class=alt href="https://moirazenova.gumroad.com/l/jshcel">Gumroad</a></div>
+<div class="text"><p>Loupe turns a Ren&#x27;Py visual novel into a detective game. Look around a crime scene, collect evidence, catch a witness in a lie, pin it all to a board with red string, then say what happened.</p>
+<p>It comes with a complete demo case, The Midnight Orchid: a prize orchid cut from a locked glasshouse the night before the show. A short case, and every part of it is written to be read alongside the guide.</p>
+<p><b>What&#x27;s in it</b></p>
+<ul><li><b>Investigation scenes.</b> Click hotspots on any background. Tooltips, ticks on what you&#x27;ve seen, optional spots, a Hint button, and an outline mode for placing areas.</li><li><b>Case file.</b> Evidence, facts, conclusions and people, each with a picture and a description you can revise or annotate as the story goes. New items are stamped NEW.</li><li><b>Present evidence.</b> One call, anywhere in your script: an argument, a locked door, a suspicious shopkeeper.</li><li><b>Cross-examination.</b> Step through statements, press for detail, present the contradiction. Witnesses can correct themselves and reveal hidden statements mid-testimony.</li><li><b>Deduction board.</b> Every clue and person as a pinned card. Link the right two and a red string goes up with a new conclusion. Conclusions can chain.</li><li><b>Theory.</b> A sentence with blanks to fill from what the player has found. Tells them when they are close.</li><li><b>Credibility.</b> A mistakes meter, checkpoints and a &quot;try again&quot; screen, all optional.</li></ul>
+<p><b>Made for writers</b></p>
+<ul><li>Plain Ren&#x27;Py script and screen language. Nothing to install, no Python packages.</li><li>Define a case in a few lines; call one label to run each part.</li><li>Startup and Lint checks catch missing labels, unknown ids and testimonies that can never end, and say exactly where.</li><li>All case progress lives in normal Ren&#x27;Py variables, so it is saved with the game.</li><li>Every word the player sees is in one options file, ready for translation.</li><li>Restyle with a handful of colours, fonts and 9-slice pictures, or rewrite any screen.</li></ul>
+<p><b>In the download</b></p>
+<ul><li>The toolkit (one folder you copy into your game)</li><li>The Midnight Orchid as a ready-to-open Ren&#x27;Py project, with original art</li><li>A full guide with examples from the demo</li><li>An automated playthrough test for Ren&#x27;Py&#x27;s test runner</li></ul>
+<p><b>Tested:</b> Ren&#x27;Py 8.6.2 on Windows (Lint clean; the automated playthrough plays the whole case, including wrong answers, running out of credibility and a save and load: 3 cases, 28 checks, all passing) and Ren&#x27;Py 8.5 on Linux. Written for Ren&#x27;Py 8.1 or newer; versions before 8.5 haven&#x27;t been run. Screens are drawn for 1920x1080 and scale to other sizes.</p>
+<p><b>Licence:</b> use it in any number of free or commercial games. Don&#x27;t resell the toolkit itself. Fonts are under the SIL Open Font License. Each person who works with the source files needs their own copy. Full terms in LICENSE.txt.</p>
+<p>Try the free Loupe Lite first: investigation scenes, the case file and presenting evidence, with the first scene of the demo case.</p></div>
+<div class="shots"><img loading="lazy" src="1.jpg" width="900" height="506" alt="Loupe, picture 2"><img loading="lazy" src="2.jpg" width="900" height="506" alt="Loupe, picture 3"><img loading="lazy" src="3.jpg" width="900" height="506" alt="Loupe, picture 4"><img loading="lazy" src="4.jpg" width="900" height="506" alt="Loupe, picture 5"></div>
+<div class="buy"><a href="https://payhip.com/b/8y9bP">$7.99 on Payhip</a><a class=alt href="https://ko-fi.com/s/1bee27ad96">Ko-fi</a><a class=alt href="https://moirazenova.gumroad.com/l/jshcel">Gumroad</a></div>
+<section class="free"><h2>Try it free first</h2><p>Clickable investigation scenes, a case file and presenting evidence for Ren&#x27;Py 8. Free.</p><div class="buy"><a href="https://payhip.com/b/kQdV9">Get it free on Payhip</a><a class=alt href="https://ko-fi.com/s/e2528410e6">Get it free on Ko-fi</a><a class=alt href="https://moirazenova.gumroad.com/l/tjtpk">Get it free on Gumroad</a></div></section>
+<h2>More like this</h2><ul><li><a href="/kits/pipstack/">PIPSTACK: Pixel Art Playing Cards + Godot 4 Card Kit</a></li></ul>
+</main>
+<footer>Questions before you buy? <a href="mailto:moirazenovis@gmail.com">moirazenovis@gmail.com</a> · <a href="/">Home</a> · <a href="/kits/">All kits</a></footer>
+</div>
+<script>if(Date.now()<Date.parse("2027-01-05T18:00:00Z"))document.querySelectorAll("[data-sale]").forEach(e=>e.hidden=false)</script>
+</body>
+</html>
