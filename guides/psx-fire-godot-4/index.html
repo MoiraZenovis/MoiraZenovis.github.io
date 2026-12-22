@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to make PS1-style fire in Godot 4 (free shader and script) | Moira</title>
+<meta name="description" content="A small dithered pixel fire for Godot 4: one shader, one script, no texture files. Looks the same in Compatibility, Mobile and Forward+. Free to use (CC0).">
+<link rel="canonical" href="https://moirazenovis.github.io/guides/psx-fire-godot-4/">
+<meta property="og:title" content="How to make PS1-style fire in Godot 4 (free shader and script) | Moira">
+<meta property="og:description" content="A small dithered pixel fire for Godot 4: one shader, one script, no texture files. Looks the same in Compatibility, Mobile and Forward+. Free to use (CC0).">
+<meta property="og:url" content="https://moirazenovis.github.io/guides/psx-fire-godot-4/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://moirazenovis.github.io/guides/psx-fire-godot-4/psx-fire.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<style>:root{--bg:#f4efe8;--card:#fffdf9;--ink:#1f1d1a;--muted:#6b645a;--rule:#e2d9cc;--accent:#1f5f46;--accent2:#b5482f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:14px;padding:28px 0 8px}
+header img{width:52px;height:52px;border-radius:50%}
+header b{font-size:18px}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+header nav a{color:var(--muted);text-decoration:none}
+.hero{padding:42px 0 26px}
+.hero h1{font:400 clamp(32px,5vw,52px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 16px;max-width:820px}
+.hero p{font-size:18px;color:var(--muted);max-width:680px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:4px 12px;font-size:14px}
+h2{font:400 28px/1.2 Georgia,serif;margin:46px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule);background:#ddd}
+.card img.wide{object-fit:contain;object-position:center;background:#f4eee2}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:19px}
+.card .kind{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+.card p{margin:0;color:#3d3933}
+.card ul{margin:0;padding-left:18px;color:#3d3933;font-size:15px}
+.card .links{margin-top:auto;padding-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-weight:600}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.svc{grid-template-columns:1fr}}
+.svc div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.svc h3{margin:0 0 6px;font-size:17px}
+.svc p{margin:0;font-size:15px;color:#3d3933}
+.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:900px){.shop{grid-template-columns:1fr}}
+.shop div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.shop h3{margin:0 0 8px;font-size:17px}
+.shop ul{margin:0;padding-left:18px;font-size:15px;color:#3d3933}
+.shop li{margin:5px 0}
+.shop .free{color:var(--muted);font-size:14px}
+ol.qa{padding-left:20px;max-width:760px}
+ol.qa li{margin:6px 0}
+.contact{background:var(--accent);color:#fff;border-radius:16px;padding:28px;margin:46px 0}
+.contact a{color:#fff}
+.contact h2{margin:0 0 8px;color:#fff}
+footer{color:var(--muted);font-size:14px;padding:10px 0 40px}
+@media(max-width:600px){header nav{gap:12px;font-size:14px}header nav a:nth-child(3){display:none}header b{display:none}.contact{padding:22px}}
+img{max-width:100%}
+header a.home{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.crumb{font-size:14px;color:var(--muted);margin:18px 0 0}
+.prod h1{font:400 clamp(28px,4vw,42px)/1.15 Georgia,serif;margin:10px 0 12px}
+.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 20px}
+.prod img{display:block;height:auto;border-radius:12px;border:1px solid var(--rule)}
+.buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.buy a{background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
+.buy a.alt{background:var(--card);color:var(--accent);border:1px solid var(--rule)}
+.text{max-width:760px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
+@media(max-width:720px){.shots{grid-template-columns:1fr}}
+.free{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin:26px 0;max-width:760px}
+.free h2{margin:0 0 8px;font-size:22px}
+.card h3 a{color:inherit;text-decoration:none}
+</style>
+<style>pre{overflow:auto;padding:14px;border:1px solid #8884;border-radius:8px;font-size:14px;line-height:1.45;tab-size:4}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="home" href="/"><img src="/img/avatar.png" alt="Moira logo: a gold M on a dark circle"><b>Moira</b></a>
+  <nav><a href="/kits/">All kits</a><a href="/work/">Custom work</a><a href="/quarterly/">Tax calculator</a><a href="/#contact">Contact</a></nav>
+</header>
+<main class="prod"><p class="crumb"><a href="/">Moira</a> / How to make PS1-style fire in Godot 4 (free shader and script)</p>
+<h1>How to make PS1-style fire in Godot 4</h1>
+<p class="lead">One shader and one script, no texture files. It looks the same in Compatibility, Mobile and Forward+.</p>
+<img src="psx-fire.gif" width="720" height="600" alt="A small pixelated campfire flickering in a dark room, with a warm light on the floor and wall">
+<div class="text">
+<p><a href="psx-fire-godot-4.zip"><b>Download the project (zip)</b></a>. It's CC0: use it in anything, commercial too, no credit needed.</p>
+<h2>What makes fire look like a PS1 game</h2>
+<ul>
+<li><b>Few colours, hard edges.</b> Three flat colours, with no smooth gradient between them.</li>
+<li><b>Dither instead of fade.</b> The edge breaks into a checker pattern rather than going transparent.</li>
+<li><b>Low frame rate.</b> The flame, the particles and the light each update only 10 to 15 times a second, not 60.</li>
+<li><b>Big pixels.</b> Each flame is only 16 by 16 pixels.</li>
+</ul>
+<h2>1. The shader</h2>
+<p>Save this as <code>psx_fire.gdshader</code>.</p>
+<pre><code>shader_type spatial;
+render_mode unshaded, cull_disabled, shadows_disabled;
+
+uniform sampler2D noise_tex : filter_nearest, repeat_enable;
+uniform vec3 core_color : source_color = vec3(1.0, 0.93, 0.55);
+uniform vec3 mid_color : source_color = vec3(1.0, 0.52, 0.10);
+uniform vec3 edge_color : source_color = vec3(0.62, 0.12, 0.04);
+uniform float steps_per_second = 12.0;
+
+varying float age;
+varying float seed;
+
+void vertex() {
+	// Billboard that keeps the size of each particle.
+	mat4 m = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
+	float size = length(MODEL_MATRIX[0].xyz);
+	MODELVIEW_MATRIX = m * mat4(vec4(size, 0.0, 0.0, 0.0), vec4(0.0, size, 0.0, 0.0), vec4(0.0, 0.0, size, 0.0), vec4(0.0, 0.0, 0.0, 1.0));
+	age = INSTANCE_CUSTOM.y;          // 0 when the particle is born, 1 when it dies
+	seed = float(INSTANCE_ID) * 0.37; // so neighbours don&#x27;t match
+}
+
+float bayer(ivec2 p) {
+	const float m[16] = float[](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
+	return (m[(p.y % 4) * 4 + p.x % 4] + 0.5) / 16.0;
+}
+
+void fragment() {
+	vec2 cell = floor(UV * 16.0);            // a 16 x 16 pixel flame
+	vec2 uv = (cell + 0.5) / 16.0;
+	float t = floor(TIME * steps_per_second) / steps_per_second;
+	float n = texture(noise_tex, uv * 0.5 + vec2(seed, t * 0.9 + seed)).r;
+
+	float up = 1.0 - uv.y;                   // 0 at the bottom, 1 at the tip
+	float width = mix(0.46, 0.06, up);
+	float shape = 1.0 - abs(uv.x - 0.5) / width;
+	float heat = shape + (n - 0.5) * 1.3 - age * 0.9 - up * 0.35;
+
+	// Dither the outer edge instead of fading it.
+	if (heat &lt; 0.25 * bayer(ivec2(cell))) {
+		discard;
+	}
+	ALBEDO = heat &gt; 0.62 ? core_color : (heat &gt; 0.28 ? mid_color : edge_color);
+}</code></pre>
+<p>Three lines do most of the work:</p>
+<ul>
+<li><code>floor(UV * 16.0)</code> snaps the flame to a 16 by 16 grid, so it stays blocky up close.</li>
+<li><code>floor(TIME * steps_per_second)</code> makes it move in steps.</li>
+<li><code>discard</code> with a 4 by 4 Bayer pattern cuts the edge into dots. Every pixel is either solid or missing, so there is no blending.</li>
+</ul>
+<h2>2. The script</h2>
+<p>Save this as <code>psx_fire.gd</code> next to the shader, put it on an empty <code>Node3D</code>, add a <code>Camera3D</code> at about (0, 0.7, 1.6) facing the fire, and run the scene. The script builds the noise, the particles and the light for you. Add a floor to see the light. The fire only appears when the scene runs, not in the editor.</p>
+<pre><code>extends Node3D
+## PS1-style fire: put this on an empty Node3D. It shows when the scene runs, not in the editor.
+
+@export var shader: Shader = preload(&quot;psx_fire.gdshader&quot;)
+@export var light_steps_per_second := 10.0
+
+var _light: OmniLight3D
+var _next := 0.0
+
+
+func _ready() -&gt; void:
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.09
+	var image := noise.get_seamless_image(64, 64)
+
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	mat.set_shader_parameter(&quot;noise_tex&quot;, ImageTexture.create_from_image(image))
+
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.45, 0.6)
+	quad.material = mat
+
+	var fire := CPUParticles3D.new()
+	fire.mesh = quad
+	fire.amount = 14
+	fire.lifetime = 0.8
+	fire.fixed_fps = 15
+	fire.fract_delta = false
+	fire.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	fire.emission_sphere_radius = 0.14
+	fire.direction = Vector3.UP
+	fire.spread = 8.0
+	fire.gravity = Vector3.ZERO
+	fire.initial_velocity_min = 0.5
+	fire.initial_velocity_max = 0.9
+	fire.scale_amount_min = 0.7
+	fire.scale_amount_max = 1.1
+	fire.position.y = 0.2
+	add_child(fire)
+
+	_light = OmniLight3D.new()
+	_light.light_color = Color(1.0, 0.55, 0.2)
+	_light.omni_range = 5.0
+	_light.position.y = 0.6
+	add_child(_light)
+
+
+func _process(delta: float) -&gt; void:
+	_next -= delta
+	if _next &lt;= 0.0:
+		_next = 1.0 / light_steps_per_second
+		_light.light_energy = [0.9, 1.1, 1.3, 1.6].pick_random()</code></pre>
+<p><code>fixed_fps = 15</code> moves the particles in 15 steps a second instead of smoothly. The light picks one of four brightness levels ten times a second, which reads as flicker better than a smooth wave does.</p>
+<h2>3. Render the game at a low resolution</h2>
+<p>In Project Settings, turn on Advanced Settings. Under Display &gt; Window, set the viewport to 320 by 240, the window override to 960 by 720, and Stretch &gt; Mode to <code>viewport</code>. The picture above uses these settings. The fire also works at full resolution, where the flame pixels stay sharp.</p>
+<h2>If it doesn't look right</h2>
+<ul>
+<li><b>Your older fire looks thinner in Forward+ than in Compatibility.</b> That is additive blending: Forward+ and Mobile blend in linear light and Compatibility doesn't. This shader avoids it because nothing is blended.</li>
+<li><b>Too tall or too thin.</b> Change <code>quad.size</code>, <code>initial_velocity_max</code> and <code>emission_sphere_radius</code>. For a torch, try a radius of 0.05.</li>
+<li><b>Blue or green fire.</b> Change the three colour uniforms and the light colour.</li>
+</ul>
+<p>Tested in Godot 4.8 on Windows 11 with integrated AMD graphics, in all three renderers.</p>
+<h2>Want more effects in this style?</h2>
+<ul>
+<li><a href="https://moirazenovis.itch.io/lowburn-lite-free">LOWBURN Lite</a>, free: candle flame, wall torch, dust, a concrete hit, a pistol flash and a bullet hole.</li>
+<li><a href="https://moirazenovis.itch.io/lowburn-retro-psx-vfx-godot">LOWBURN</a>, paid: 38 effects for Godot 4: fire, smoke, rain, sparks, gun hits, blood and horror effects.</li>
+<li><a href="https://moirazenovis.itch.io/tapehall-lite-free">Tapehall Lite</a>, free: a camcorder display and VHS tape shader for Godot 4.</li>
+</ul>
+</div>
+</main>
+<footer>Questions before you buy? <a href="mailto:moirazenovis@gmail.com">moirazenovis@gmail.com</a> · <a href="/">Home</a> · <a href="/kits/">All kits</a> · <a href="/work/">Custom work</a></footer>
+</div>
+<script>if(Date.now()<Date.parse("2027-01-05T18:00:00Z"))document.querySelectorAll("[data-sale]").forEach(e=>e.hidden=false)</script>
+</body>
+</html>
