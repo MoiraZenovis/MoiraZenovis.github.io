@@ -196,7 +196,7 @@ var R=[
 var n=0,right=0,over=false,quiet=0,li=document.querySelectorAll('.line li'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 R.forEach(function(r){new Image().src=r.b+'.webp';new Image().src=r.a+'.webp'});new Image().src='hero-2.webp';
 function btns(list,focus){var box=$('acts');box.textContent='';quiet=Date.now()+500;list.forEach(function(b,i){var e;
- if(b.href){e=document.createElement('a');e.href=b.href}else{e=document.createElement('button');e.type='button';e.onclick=function(){if(Date.now()>=quiet)b.f()}}
+ if(b.href){e=document.createElement('a');e.href=b.href;e.onclick=function(v){if(Date.now()<quiet)v.preventDefault()}}else{e=document.createElement('button');e.type='button';e.onclick=function(){if(Date.now()>=quiet)b.f()}}
  e.className='btn '+(b.c||'');e.textContent=b.t;box.appendChild(e);if(focus&&!i)e.focus({preventScroll:true})})}
 function show(src,alt,then){$('view').classList.add('dark');setTimeout(function(){var p=$('pic');p.src=src+'.webp';p.alt=alt;$('view').classList.remove('dark');$('seen').textContent=alt;then()},calm?300:480)}
 function learn(){var r=R[n];$('acts').textContent='';track(true);$('where').textContent='Before '+r.s;$('count').textContent='Stop '+(n+1)+' of 3';
