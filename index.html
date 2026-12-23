@@ -3,224 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Moira · Game assets and kits, tax spreadsheets, Python data tools</title>
-<meta name="description" content="Moira makes small, tested tools: game assets and kits for Godot, Roblox and Ren'Py, PS1-style 3D, tax spreadsheets, and Python data tools. Shop, portfolio and contact.">
-<meta property="og:title" content="Moira · small, tested tools">
-<meta property="og:description" content="Game assets and kits, PS1-style 3D, tax spreadsheets and Python data tools. Every release is tested before it ships.">
-<meta property="og:image" content="https://moirazenovis.github.io/img/signal-viz.jpg">
+<title>Moira: game kits, effects, tax spreadsheets and small tools</title>
+<meta name="description" content="Game kits and effects for Godot, Roblox and Ren&#x27;Py, PS1-style 3D, tax spreadsheets and Python tools, tested before they ship. Most have a free edition.">
+<link rel="canonical" href="https://moirazenovis.github.io/">
+<meta property="og:title" content="Moira: game kits, effects, tax spreadsheets and small tools">
+<meta property="og:description" content="Game kits and effects for Godot, Roblox and Ren&#x27;Py, PS1-style 3D, tax spreadsheets and Python tools, tested before they ship. Most have a free edition.">
 <meta property="og:url" content="https://moirazenovis.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:image:alt" content="Four channels of an ECG-style recording, raw in grey and filtered in colour, with detected beats marked">
+<meta name="theme-color" content="#0e4a3c">
+<meta property="og:image" content="https://moirazenovis.github.io/img/shop.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://moirazenovis.github.io/">
-<link rel="icon" href="favicon.png">
-<style>
-:root{--bg:#f4efe8;--card:#fffdf9;--ink:#1f1d1a;--muted:#6b645a;--rule:#e2d9cc;--accent:#1f5f46;--accent2:#b5482f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--accent)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header{display:flex;align-items:center;gap:14px;padding:28px 0 8px}
-header img{width:52px;height:52px;border-radius:50%}
-header b{font-size:18px}
-header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
-header nav a{color:var(--muted);text-decoration:none}
-.hero{padding:42px 0 26px}
-.hero h1{font:400 clamp(32px,5vw,52px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 16px;max-width:820px}
-.hero p{font-size:18px;color:var(--muted);max-width:680px;margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tags span{background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:4px 12px;font-size:14px}
-h2{font:400 28px/1.2 Georgia,serif;margin:46px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule);background:#ddd}
-.card img.wide{object-fit:contain;object-position:center;background:#f4eee2}
-.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{margin:0;font-size:19px}
-.card .kind{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
-.card p{margin:0;color:#3d3933}
-.card ul{margin:0;padding-left:18px;color:#3d3933;font-size:15px}
-.card .links{margin-top:auto;padding-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-weight:600}
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-@media(max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.svc{grid-template-columns:1fr}}
-.svc div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
-.svc h3{margin:0 0 6px;font-size:17px}
-.svc p{margin:0;font-size:15px;color:#3d3933}
-.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media(max-width:900px){.shop{grid-template-columns:1fr}}
-.shop div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
-.shop h3{margin:0 0 8px;font-size:17px}
-.shop ul{margin:0;padding-left:18px;font-size:15px;color:#3d3933}
-.shop li{margin:5px 0}
-.shop .free{color:var(--muted);font-size:14px}
-ol.qa{padding-left:20px;max-width:760px}
-ol.qa li{margin:6px 0}
-.contact{background:var(--accent);color:#fff;border-radius:16px;padding:28px;margin:46px 0}
-.contact a{color:#fff}
-.contact h2{margin:0 0 8px;color:#fff}
-footer{color:var(--muted);font-size:14px;padding:10px 0 40px}
-@media(max-width:600px){header nav{gap:12px;font-size:14px}header nav a:nth-child(3){display:none}header b{display:none}.contact{padding:22px}}
-img{max-width:100%}
-</style>
+<link rel="icon" href="/favicon.png">
+<link rel="preload" as="font" type="font/woff" href="/fonts/tollgate-demo.woff" crossorigin>
+<link rel="stylesheet" href="/site.css?v=c5b35e2d">
+<meta property="og:image:alt" content="A small PS1-style shop at night: shelves of goods, swords on the wall, a fish tank, and a counter that says MOIRA">
+<link rel="preload" as="image" href="/shop/still.webp">
 </head>
 <body>
-<div class="wrap">
-<header>
-  <img src="img/avatar.png" alt="Moira logo: a gold M on a dark circle">
-  <b>Moira</b>
-  <nav><a href="/kits/">All kits</a><a href="#shop">Shop</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="fascia"><header class="in bar">
+  <a class="home" href="/"><img src="/img/avatar.png" width="40" height="40" alt="">Moira</a>
+  <nav aria-label="Main"><a href="/kits/">Kits</a><a href="/work/">Custom work</a><a href="/quarterly/">Tax calculator</a><a href="/#contact">Contact</a></nav>
 </header>
-<!--sale--><p class="sale" data-sale hidden style="background:#162036;color:#f4ecd8;border-radius:10px;padding:12px 16px;margin:14px 0"><b style="color:#ffb24a">Winter sale: 30% off every paid pack until January 5.</b> Shop on <a style="color:#fff" href="https://moirazenovis.itch.io">itch.io</a>, <a style="color:#fff" href="https://payhip.com/moirazenovis">Payhip</a>, <a style="color:#fff" href="https://ko-fi.com/moirazenovis/shop">Ko-fi</a> or <a style="color:#fff" href="https://moirazenova.gumroad.com">Gumroad</a>.</p><!--/sale-->
-
-<section class="hero">
-  <h1>Small tools that do one job well, and are tested before they ship.</h1>
-  <p>I build game assets and kits, PS1-style 3D, finance spreadsheets, and Python data tools and charts. Each one comes with tests, clear docs and honest limits.</p>
-  <div class="tags"><span>Python</span><span>pandas · scipy · numpy</span><span>matplotlib · plotly</span><span>Excel / Google Sheets</span><span>Blender (Python)</span><span>three.js</span><span>Godot 4</span><span>Roblox Luau</span><span>Ren'Py</span></div>
-</section>
-
-<h2 id="work">Work</h2>
-<div class="grid">
-  <article class="card">
-    <img src="img/signal-viz.jpg" alt="Four channels of an ECG-style recording, raw in grey and filtered in colour, with detected beats marked">
-    <div class="body">
-      <span class="kind">Python · data visualization · open source</span>
-      <h3>signal-viz</h3>
-      <p>Cleans, measures and plots multichannel voltage recordings from a CSV in one command.</p>
-      <ul><li>Band-pass and mains-notch filtering</li><li>Beat detection and heart rate</li><li>Power spectrum and spectrogram</li><li>A zoomable interactive view</li><li>30 automated tests, including beat timing against known ground truth and hard cases such as tall T waves and wide beats (synthetic data)</li></ul>
-      <div class="links"><a href="https://github.com/MoiraZenovis/signal-viz">Code and README</a></div>
-    </div>
-  </article>
-  <article class="card">
-    <img src="img/quarterly.jpg" alt="The Quarterly calculator: income inputs on the left, a 2027 estimate with a quarterly payment of 3,313 dollars on the right">
-    <div class="body">
-      <span class="kind">Web tool · free · open source</span>
-      <h3>Quarterly: 2027 estimated tax calculator</h3>
-      <p>Shows US freelancers what to send the IRS each quarter and what share of each payment to set aside.</p>
-      <ul><li>Self-employment tax, 2027 brackets, QBI deduction</li><li>Safe-harbor rules</li><li>Runs fully in the browser, with no tracking</li><li>Tested against a separate reference model and hand-worked examples</li></ul>
-      <div class="links"><a href="https://moirazenovis.github.io/quarterly/">Open the tool</a><a href="/guides/q4-2026-estimated-tax-january-15/">Due January 15</a><a href="https://github.com/MoiraZenovis/quarterly">Code</a></div>
-    </div>
-  </article>
-  <article class="card">
-    <img src="img/tracker.jpg" style="aspect-ratio:16/9" alt="Cover of the Freelancer Quarterly Tax Tracker 2027 spreadsheet: a payment stub and a set-aside coupon">
-    <div class="body">
-      <span class="kind">Spreadsheet · Excel and Google Sheets</span>
-      <h3>Freelancer Quarterly Tax Tracker 2027</h3>
-      <p>Log each client payment and it tells you how much to move to tax savings and what to pay each quarter. Includes an expense log, a monthly dashboard and an invoice tab.</p>
-      <div class="links"><a href="https://payhip.com/b/H2wm6">Get it ($9)</a></div>
-    </div>
-  </article>
-  <article class="card">
-    <img src="img/organizer.jpg" style="aspect-ratio:16/9" alt="Cover of the Freelancer Tax Prep Organizer 2026 spreadsheet: an adding-machine tape totalling an example year">
-    <div class="body">
-      <span class="kind">Spreadsheet · Excel and Google Sheets</span>
-      <h3>Freelancer Tax Prep Organizer 2026</h3>
-      <p>Closes out a year of freelance income for the 2026 return: Schedule C totals by line, a 1099 check per client and platform, mileage at both 2026 rates, car and home-office method comparisons, and an April balance estimate.</p>
-      <div class="links"><a href="https://payhip.com/b/f1zEW">Get it ($12)</a><a href="https://payhip.com/b/O9lGZ">Bundle with the tracker ($17)</a></div>
-    </div>
-  </article>
-  <article class="card">
-    <img style="object-position:bottom" src="img/last-car.jpg" alt="LAST CAR cover: a low-resolution PS1-style night train interior">
-    <div class="body">
-      <span class="kind">3D asset kit · itch.io</span>
-      <h3>LAST CAR: PS1-style night train kit</h3>
-      <p>A walkable commuter car for spot-the-anomaly horror games: 53 low-poly models, 12 of them anomaly variants you toggle at runtime. Every model and texture is built by Blender Python scripts, with a free browser demo built in three.js.</p>
-      <div class="links"><a href="https://moirazenovis.itch.io/last-car-psx-train-kit">Play the demo</a></div>
-    </div>
-  </article>
-  <article class="card">
-    <img class="wide" src="img/galamay.jpg" alt="Galamay banner: turn web AI chats like ChatGPT and Gemini into agents on your computer. Edit your files, run commands, control Blender, use Roblox Studio, browse the web, any MCP server. No API key. It asks you first.">
-    <div class="body">
-      <span class="kind">Desktop app + browser extension · free · open source · by VoxDroid</span>
-      <h3>Galamay</h3>
-      <p>Lets the AI chat you already use in your browser, such as ChatGPT or Gemini, work on your computer: files, commands, Blender, Roblox Studio and any MCP server. No API key.</p>
-      <ul><li>Asks you first, and shows each file change line by line</li><li>Every file change can be undone, also after a restart</li><li>Windows, Linux and macOS; Rust, Tauri and Svelte</li></ul>
-      <div class="links"><a href="https://github.com/VoxDroid/Galamay">Code and download</a><a href="https://github.com/VoxDroid/Galamay/releases/latest">Latest release</a></div>
-    </div>
-  </article>
-</div>
-
-<h2 id="shop">Shop</h2>
-<p>See <a href="/kits/">every kit with pictures and full details</a>, or jump straight to a store below.</p>
-<div class="shop">
-  <div><h3>Spreadsheets</h3><ul>
-    <li><a href="https://payhip.com/b/H2wm6">Freelancer Quarterly Tax Tracker 2027</a> ($9): what to set aside from each payment and pay each quarter</li>
-    <li><a href="https://payhip.com/b/f1zEW">Freelancer Tax Prep Organizer 2026</a> ($12): Schedule C totals, 1099 check, mileage and home office</li>
-    <li><a href="https://payhip.com/b/MILeU">1099-NEC Payer Tracker 2026</a> ($8): which contractors reach $2,000 and which W-9s are missing</li>
-    <li><a href="https://payhip.com/b/O9lGZ">File 2026 + Plan 2027 bundle</a> ($17): the organizer and the tracker</li>
-    <li><a href="https://payhip.com/b/nuOYw">Tax Sheets bundle</a> ($22): all three tax spreadsheets</li>
-    <li><a href="https://payhip.com/b/GouPk">Launch Ledger</a> ($9): Steam wishlists to launch sales, payouts and break-even month</li>
-  </ul></div>
-  <div><h3>2D game assets</h3><ul>
-    <li><a href="https://payhip.com/b/RAZ8V">GUMDROP</a> ($9.99): 229 cartoon icons for simulator and Roblox games <span class="free">· <a href="https://payhip.com/b/fJ62b">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/qub0j">SCUFF</a> ($6.99): 38 pixel game-feel effects, Godot 4 ready <span class="free">· <a href="https://payhip.com/b/fN5Tr">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/0cjEU">Tollgate</a> ($6): pixel font with 685 characters, 54 languages <span class="free">· <a href="https://payhip.com/b/0vt8q">free demo</a></span></li>
-    <li><a href="https://payhip.com/b/IJRqk">LAY FIGURE</a> ($7.99): 8-direction top-down character template, 58 animations <span class="free">· <a href="https://payhip.com/b/hGHFI">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/JdYuc">PIPSTACK</a> ($7.99): pixel playing cards and a Godot 4 card kit <span class="free">· <a href="https://payhip.com/b/48HOR">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/Rehf2">BELTWORK</a> ($6.99): 16x16 factory automation sprites <span class="free">· <a href="https://payhip.com/b/grqoy">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/9O1UH">SUBLEVEL</a> ($7.99): 215 retro FPS textures with PK3 and WADs <span class="free">· <a href="https://payhip.com/b/AbntW">free Lite</a></span></li>
-  </ul></div>
-  <div><h3>PS1-style 3D kits</h3><ul>
-    <li><a href="https://moirazenovis.itch.io/last-car-psx-train-kit">LAST CAR</a>: night train interior with 12 anomalies <span class="free">· <a href="https://moirazenovis.itch.io/last-car-free-sampler">free sampler</a></span></li>
-    <li><a href="https://moirazenovis.itch.io/second-look-psx-anomaly-texture-pairs">SECOND LOOK</a>: anomaly texture pairs <span class="free">· <a href="https://moirazenovis.itch.io/second-look-free-sampler">free sampler</a></span></li>
-    <li><a href="https://moirazenovis.itch.io/yoru-mart-psx-konbini-kit">YORU MART</a>: convenience store kit <span class="free">· <a href="https://moirazenovis.itch.io/yoru-mart-free-sampler">free sampler</a></span></li>
-    <li><a href="https://moirazenovis.itch.io/quiet-hours-psx-hotel-kit">QUIET HOURS</a>: hotel corridor kit <span class="free">· <a href="https://moirazenovis.itch.io/quiet-hours-free-sampler">free sampler</a></span></li>
-    <li><a href="https://moirazenovis.itch.io/psx-commuter-props">PSX Commuter Props</a>: lost items and 6 anomalies <span class="free">· <a href="https://payhip.com/b/mdGw8">free sampler</a></span></li>
-    <li><a href="https://payhip.com/b/i7ZHc">SPIN CYCLE</a> ($4.99): 24-hour laundromat, 35 models <span class="free">· <a href="https://payhip.com/b/BfFek">free sampler</a></span></li>
-    <li><a href="https://payhip.com/b/OuYcD">NIGHT REFILL</a> ($4.99): 24-hour pharmacy, 35 models <span class="free">· <a href="https://payhip.com/b/NzlJd">free sampler</a></span></li>
-    <li><a href="https://moirazenovis.itch.io/last-car-terminus">Last Car: Terminus</a>: free spot-the-anomaly horror game you play in the browser (<a href="/games/last-car-terminus/">try three stops here</a>)</li>
-  </ul></div>
-  <div><h3>Roblox and Ren'Py toolkits</h3><ul>
-    <li><a href="https://payhip.com/b/Gpnur">Arcline</a> ($5.99): Roblox Studio plugin for smooth camera paths and cutscenes</li>
-    <li><a href="https://payhip.com/b/NpqP1">Showrunner</a> ($9.99): live events, schedules and an in-game admin panel for Roblox <span class="free">· <a href="https://payhip.com/b/jFeWm">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/SG43D">CUBBLOOM</a> ($39.99): 32 rigged blocky pets, 14 eggs, props and scenery for Roblox <span class="free">· <a href="https://payhip.com/b/IxfVs">free sampler</a></span></li>
-    <li><a href="https://payhip.com/b/8y9bP">Loupe</a> ($7.99): detective scenes, case file and deduction board for Ren'Py 8 <span class="free">· <a href="https://payhip.com/b/kQdV9">free Lite</a></span></li>
-  </ul></div>
-  <div><h3>Godot effects, 3D models and textures</h3><ul>
-    <li><a href="https://payhip.com/b/bwEaN">LOWBURN</a> ($7.99): 38 retro PSX-style effects for Godot 4 <span class="free">· <a href="https://payhip.com/b/c6ywi">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/V0GhQ">Tapehall</a> ($9.99): camcorder and VHS shaders for Godot 4 <span class="free">· <a href="https://payhip.com/b/0WteH">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/qTcXm">FIVE FORGES</a> ($11.99): 40 tiered stylized weapons, GLB, FBX and OBJ <span class="free">· <a href="https://payhip.com/b/XiNux">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/XVz8q">HOOKSET</a> ($12.99): 29 rigged, animated fish for fishing games <span class="free">· <a href="https://payhip.com/b/OgxFf">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/Webz9">NIPA</a> ($7.99): 32 tropical PBR materials, 2K and 1K <span class="free">· <a href="https://payhip.com/b/DBhXf">free Lite</a></span></li>
-    <li><a href="https://payhip.com/b/qN6J4">SKYGLOW</a> ($5.99): 27 night skyboxes, 4K and PSX <span class="free">· <a href="https://payhip.com/b/cZxTU">free sampler</a></span></li>
-  </ul></div>
-</div>
-<h2 id="services">Custom work</h2>
-<p>Fixed prices and a clear scope. You see a preview within 3 days and get final files within 5, with one round of revisions included. <a href="/work/">See every job, with examples and terms</a>, or <a href="https://ko-fi.com/moirazenovis/commissions">order on Ko-fi</a>.</p>
-<div class="svc">
-  <div><h3>One game prop</h3><p><b>$7</b></p><p><a href="/work/props-1/">One PS1-style prop</a> made to your reference. A small way to try my work.</p></div>
-  <div><h3>One spreadsheet problem</h3><p><b>$10</b></p><p><a href="/work/sheet-fix/">A broken formula or a wrong total</a>, found, fixed and explained.</p></div>
-  <div><h3>PDF, scan or photo to Excel</h3><p><b>$10</b></p><p><a href="/work/pdf-to-sheet/">Tables from up to 5 pages</a>, typed into a clean spreadsheet.</p></div>
-  <div><h3>Slide deck cleanup</h3><p><b>$20</b></p><p><a href="/work/slides/">Up to 8 slides</a>, made clear and consistent, with editable charts.</p></div>
-  <div><h3>Low-poly game props</h3><p><b>from $25</b></p><p>Five or ten PS1-style props matched to your game, as GLB, FBX, OBJ and Blender files.</p></div>
-  <div><h3>Excel or Google Sheets workbook</h3><p><b>$40</b></p><p>A tracker, calculator or dashboard of up to five sheets, with totals tested against a separate calculation.</p></div>
-  <div><h3>Data cleanup and charts</h3><p><b>$35</b></p><p>Clean data, up to five charts and a one-page summary from your CSV or Excel export.</p></div>
-  <div><h3>Python automation</h3><p><b>$45</b></p><p>One repetitive file task turned into a documented, tested script with a preview mode.</p></div>
-  <div><h3>Godot 4 shader or effect</h3><p><b>$35</b></p><p>One effect for your project, with readable source and settings you can adjust in the Inspector.</p></div>
-  <div><h3>Roblox Studio module</h3><p><b>$45</b></p><p>One self-contained Luau feature with commented source, a settings file and a setup guide.</p></div>
-  <div><h3>Game icon set</h3><p><b>$25</b></p><p>Twelve matching icons as SVG and PNG, sized for inventories, shops and menus.</p></div>
-  <div><h3>One-page website</h3><p><b>$75</b></p><p>A fast, mobile-friendly page for your business or portfolio, ready for free hosting.</p></div>
-</div>
-<p>I use AI-assisted tools in production. Every file is tested and checked against your brief before delivery. If your project restricts AI-assisted work, please tell me before you order.</p>
-
-<h2 id="process">How work gets checked</h2>
-<ol class="qa">
-  <li><b>Automated tests:</b> results compared with a separate reference or with known ground truth.</li>
-  <li><b>Close-up review:</b> every output, chart and page looked at full size, including on mobile.</li>
-  <li><b>Live check:</b> the real thing tested where you'll use it, links and downloads included.</li>
-  <li><b>Independent review:</b> every claim traced to a primary source, and the docs checked for completeness.</li>
-  <li><b>Red team:</b> hostile inputs and edge cases, to find what breaks before you do.</li>
-</ol>
-
-<section class="contact" id="contact">
+<div class="in top">
+  <div class="cols"><h1>Game kits, effects and small tools, tested before they ship.</h1><div class="buy"><a href="/kits/">See all kits</a><a class="alt" href="/work/">Get something made</a></div></div>
+  <p class="sale" data-sale hidden>Winter sale: 30% off every paid pack until January 5, on <a href="https://moirazenovis.itch.io">itch.io</a>, <a href="https://payhip.com/moirazenovis">Payhip</a>, <a href="https://ko-fi.com/moirazenovis/shop">Ko-fi</a> and <a href="https://moirazenova.gumroad.com">Gumroad</a>.</p>
+</div></div>
+<div class="stage"><div id="shop" role="img" aria-label="A small PS1-style shop at night: shelves of noodles, tea and medicine, five swords on the wall, a TV showing a security camera, a fish tank, a bear cub, and a counter that says MOIRA."><canvas aria-hidden="true"></canvas><div class="tag" hidden></div><div class="mark" hidden></div></div>
+<div class="till"><div class="in"><p><span id="say" aria-live="polite">A small PS1-style shop, stocked from the kits below.</span> <a id="more" hidden></a></p><button class="btn" id="showme" hidden>Show me</button><span class="sp" id="found"></span><button class="btn" id="pause" hidden>Pause</button></div></div></div>
+<main id="main">
+<section class="sec light"><div class="in">
+  <div class="sechead"><div><h2>For your game</h2><p>The goods in the shop above come from the free editions of my kits. Only the lava golem is from a full one, CUBBLOOM. Take a free edition, drop it in your project, and buy the full kit if it fits.</p></div><button class="btn" id="calm" hidden>Pause the pictures</button></div>
+  <div class="show"><figure class="full"><a class="m wide-m" href="/kits/lowburn/" tabindex="-1"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/m/fire.still.webp"><img class=px loading="lazy" src="/img/m/fire.webp" data-still="/img/m/fire.still.webp" width="1200" height="246" alt="Four LOWBURN effects side by side in Godot: a barrel fire, a wall torch, an electric arc and a ghostly wisp"></picture></a><div class="edge"><a class="ticket" href="https://payhip.com/b/bwEaN" aria-label="LOWBURN, $7.99 on Payhip">$7.99</a><a class="name" href="/kits/lowburn/">LOWBURN</a><a href="https://payhip.com/b/c6ywi">try the free edition</a></div><figcaption><p>Fire, sparks, smoke, rain and glitches for Godot 4 with a PS1 look. Drop in a scene and change the settings in the Inspector.</p></figcaption></figure><figure class="big"><a class="m" href="/kits/scuff/" tabindex="-1"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/m/scuff.still.webp"><img class=px loading="lazy" src="/img/m/scuff.webp" data-still="/img/m/scuff.still.webp" width="1200" height="672" alt="A small pixel platformer scene using SCUFF dust, hit and pickup effects"></picture></a><div class="edge"><a class="ticket" href="https://payhip.com/b/qub0j" aria-label="SCUFF, $6.99 on Payhip">$6.99</a><a class="name" href="/kits/scuff/">SCUFF</a><a href="https://payhip.com/b/fN5Tr">try the free edition</a></div><figcaption><p>Landing dust, hits, pickups and trails. The small things that make a jump feel good.</p></figcaption></figure><figure class="small"><a class="m fillm" href="/kits/tapehall/" tabindex="-1"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/m/tape.still.webp"><img loading="lazy" src="/img/m/tape.webp" data-still="/img/m/tape.still.webp" width="400" height="225" alt="One scene shown through several Tapehall camcorder and tape looks"></picture></a><div class="edge"><a class="ticket" href="https://payhip.com/b/V0GhQ" aria-label="Tapehall, $9.99 on Payhip">$9.99</a><a class="name" href="/kits/tapehall/">Tapehall</a><a href="https://payhip.com/b/0WteH">try the free edition</a></div><figcaption><p>Camcorder, worn tape and security-camera looks as Godot 4 shaders.</p></figcaption></figure><figure class="full"><div class="wipe"><img src="/img/m/yoru-a.webp" width="1280" height="720" alt="A convenience store counter at night, as it should look" loading="lazy"><img class="b" src="/img/m/yoru-b.webp" width="1280" height="720" alt="The same counter with something changed" loading="lazy"><span class="l">BEFORE</span><span class="r">AFTER</span><input type="range" min="0" max="100" value="50" aria-label="Slide between the normal counter and the changed one"></div><div class="edge"><a class="ticket" href="https://moirazenovis.itch.io/yoru-mart-psx-konbini-kit" aria-label="YORU MART, $5.99 on itch.io">$5.99</a><a class="name" href="/kits/yoru-mart/">YORU MART</a><a href="https://moirazenovis.itch.io/yoru-mart-free-sampler">try the free edition</a></div><figcaption><p>Spot-the-anomaly kits come with matching pairs: the normal model and the wrong one, ready to swap while the game runs. Drag across the picture to compare.</p></figcaption></figure><figure class="small"><a class="m fillm" href="/kits/beltwork/" tabindex="-1"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/m/belt.still.webp"><img class=px loading="lazy" src="/img/m/belt.webp" data-still="/img/m/belt.still.webp" width="768" height="480" alt="A pixel-art factory with moving belts, arms and machines"></picture></a><div class="edge"><a class="ticket" href="https://payhip.com/b/Rehf2" aria-label="BELTWORK, $6.99 on Payhip">$6.99</a><a class="name" href="/kits/beltwork/">BELTWORK</a><a href="https://payhip.com/b/grqoy">try the free edition</a></div><figcaption><p>Belts, arms and machines that join up on a 16x16 grid.</p></figcaption></figure><figure class="big"><a class="m" href="/samples/animated-creature/" tabindex="-1"><img loading="lazy" src="/samples/animated-creature/1.jpg" alt="A low-poly lava golem from CUBBLOOM, standing on a round green floor"></a><div class="edge"><a class="ticket" href="https://payhip.com/b/SG43D" aria-label="CUBBLOOM, $39.99 on Payhip">$39.99</a><a class="name" href="/kits/cubbloom/">CUBBLOOM</a><a href="https://payhip.com/b/IxfVs">try the free edition</a></div><figcaption><p>Rigged, animated creatures. <a href="/samples/animated-creature/">Walk around two of them live in your browser</a>.</p></figcaption></figure><figure class="full"><a class="m wide-m" href="/kits/sublevel/" tabindex="-1"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/img/m/sublevel.still.webp"><img class=px loading="lazy" src="/img/m/sublevel.webp" data-still="/img/m/sublevel.still.webp" width="952" height="272" alt="Animated retro shooter textures: liquids, screens and warning lights"></picture></a><div class="edge"><a class="ticket" href="https://payhip.com/b/9O1UH" aria-label="SUBLEVEL, $7.99 on Payhip">$7.99</a><a class="name" href="/kits/sublevel/">SUBLEVEL</a><a href="https://payhip.com/b/AbntW">try the free edition</a></div><figcaption><p>Walls, floors, liquids and screens for retro shooters, with PK3 and WAD files included.</p></figcaption></figure></div>
+</div></section>
+<section class="sec money"><div class="in">
+  <div class="sechead"><div><h2>For freelancers</h2><p>US tax math without the guesswork. Start with the free calculator: it shows what to send the IRS each quarter.<span data-until="2027-01-16T05:00:00Z" hidden> The next payment is <a href="/guides/q4-2026-estimated-tax-january-15/">due January 15</a>.</span></p></div></div>
+  <div class="cols"><div><a href="/quarterly/"><img src="/img/quarterly.jpg" loading="lazy" alt="The Quarterly calculator: income inputs on the left, a 2027 estimate with a quarterly payment of 3,313 dollars on the right"></a><p style="margin-top:14px"><a href="/quarterly/">Open Quarterly, the free 2027 calculator</a>. It runs in your browser, with no tracking. <a href="https://github.com/MoiraZenovis/quarterly">The code is public</a>.</p></div><ul class="plain"><li><a class="ticket" href="https://payhip.com/b/H2wm6" aria-label="Freelancer Quarterly Tax Tracker 2027, $9 on Payhip">$9</a><p><a href="/kits/tax-tracker-2027/">Freelancer Quarterly Tax Tracker 2027</a><br>What to set aside from each payment and pay each quarter.</p></li><li><a class="ticket" href="https://payhip.com/b/f1zEW" aria-label="Freelancer Tax Prep Organizer 2026, $12 on Payhip">$12</a><p><a href="/kits/tax-prep-organizer-2026/">Freelancer Tax Prep Organizer 2026</a><br>Schedule C totals, 1099 check, mileage and home office.</p></li><li><a class="ticket" href="https://payhip.com/b/MILeU" aria-label="1099-NEC Payer Tracker 2026, $8 on Payhip">$8</a><p><a href="/kits/payer-tracker-2026/">1099-NEC Payer Tracker 2026</a><br>Which contractors reach $2,000 and which W-9s are missing.</p></li><li><a class="ticket" href="https://payhip.com/b/O9lGZ" aria-label="File 2026 + Plan 2027, $17 on Payhip">$17</a><p><a href="/kits/file-2026-plan-2027/">File 2026 + Plan 2027</a><br>The organizer and the tracker together.</p></li><li><a class="ticket" href="https://payhip.com/b/nuOYw" aria-label="Freelancer &amp; Small Business Tax Sheets 2026-2027 (Bundle), $22 on Payhip">$22</a><p><a href="/kits/tax-bundle-3/">Freelancer &amp; Small Business Tax Sheets 2026-2027 (Bundle)</a><br>All three tax spreadsheets.</p></li><li><a class="ticket" href="https://payhip.com/b/GouPk" aria-label="Launch Ledger, $9 on Payhip">$9</a><p><a href="/kits/launch-ledger/">Launch Ledger</a><br>Steam wishlists to launch sales, payouts and break-even month.</p></li></ul></div>
+</div></section>
+<section class="sec jobs" id="services"><div class="in">
+  <div class="sechead"><div><h2>Made for you</h2><p>Fixed prices and a clear scope. You see a preview within 3 days and get final files within 5, with one round of revisions included. <a href="/work/">Examples and terms</a>, or <a href="https://ko-fi.com/moirazenovis/commissions">order on Ko-fi</a>.</p></div></div>
+  <ul class="menu"><li><div class="row"><a href="/work/props-1/">One Custom Low-Poly Game Prop</a><i></i><b>$7</b></div><p>One static PS1-style prop for your game, made to your reference, in GLB, FBX and OBJ. A small way to try my work before ordering a set.</p></li><li><div class="row"><a href="/work/sheet-fix/">Fix One Excel or Google Sheets Problem</a><i></i><b>$10</b></div><p>One thing in your spreadsheet is broken or wrong: an error, a total that does not add up, a formula you cannot get to work. I find the cause, fix it and tell you what it was.</p></li><li><div class="row"><a href="/work/pdf-to-sheet/">PDF, Scan or Photo to Excel: Up to 5 Pages</a><i></i><b>$10</b></div><p>Tables stuck in a PDF, a scan or a photo, typed out as a clean spreadsheet you can sort, filter and add up.</p></li><li><div class="row"><a href="/work/slides/">Slide Deck Cleanup: Up to 8 Slides</a><i></i><b>$20</b></div><p>Your rough slides, made clear and consistent: one layout system, readable text and real, editable charts.</p></li><li><div class="row"><a href="/work/props-5/">Custom Low-Poly Game Props: 5-Piece Set</a><i></i><b>$25</b></div><p>Five static PS1-style props, with colors and proportions matched to your game and ready to import.</p></li><li><div class="row"><a href="/work/props-10/">Custom Low-Poly Game Props: 10-Piece Set</a><i></i><b>$45</b></div><p>Ten static PS1-style props in one consistent style, enough to dress a small scene.</p></li><li><div class="row"><a href="/work/icon-set/">Custom Game Icon Set: 12 Icons</a><i></i><b>$25</b></div><p>Twelve matching icons for your inventory, shop or menus, delivered as scalable SVG and ready-to-use PNG.</p></li><li><div class="row"><a href="/work/godot-effect/">Custom Godot 4 Shader or Visual Effect</a><i></i><b>$35</b></div><p>One shader or particle effect built for your Godot 4 project, with settings you can adjust in the Inspector.</p></li><li><div class="row"><a href="/work/roblox-module/">Custom Roblox Studio Script Module</a><i></i><b>$45</b></div><p>One self-contained Luau system for your Roblox experience, organized so your team can read and extend it.</p></li><li><div class="row"><a href="/work/workbook/">Custom Excel or Google Sheets Workbook</a><i></i><b>$40</b></div><p>A formula-driven workbook for one job: a tracker, a calculator or a dashboard that stays correct as your numbers change.</p></li><li><div class="row"><a href="/work/data-report/">Data Cleanup and Chart Report</a><i></i><b>$35</b></div><p>Send a messy CSV or Excel export and get back clean data, the key figures and clear charts.</p></li><li><div class="row"><a href="/work/automation/">Custom Python Automation Script</a><i></i><b>$45</b></div><p>One repetitive file task, handled by a script you can run yourself: rename, convert, merge, validate or report.</p></li><li><div class="row"><a href="/work/one-page-site/">One-Page Business or Portfolio Website</a><i></i><b>$75</b></div><p>A fast, mobile-friendly page that explains what you do and tells visitors how to reach you.</p></li></ul>
+  <p class="note">I use AI-assisted tools in production, including for the scripts that build models, textures and icons, and for code, formulas and written text. Every file is then tested and checked against your brief before delivery. Your files are used only to complete your order, which can include processing them with those tools. If your project restricts AI-assisted work, please tell me before you order.</p>
+</div></section>
+<section class="sec" id="process"><div class="in two">
+  <div><h2>How work gets checked</h2><ul class="checks">
+    <li><b>Automated tests.</b> Results are compared with a separate reference or with known answers.</li>
+    <li><b>Close-up review.</b> Every output, chart and page is looked at full size, and on a phone.</li>
+    <li><b>Live check.</b> The real thing is tested where you will use it, links and downloads included.</li>
+    <li><b>Independent review.</b> Claims are traced to a primary source and the docs are checked for gaps.</li>
+    <li><b>Hostile inputs.</b> Odd files and edge cases, to find what breaks before you do.</li></ul></div>
+  <div><h2>Free and open source</h2><div class="open">
+    <article><img src="/img/signal-viz.jpg" loading="lazy" alt="Four channels of an ECG-style recording, raw in grey and filtered in colour, with detected beats marked"><div><h3><a href="https://github.com/MoiraZenovis/signal-viz">signal-viz</a></h3><p>Cleans, measures and plots multichannel voltage recordings from a CSV in one command. Python, with 30 automated tests on synthetic data.</p></div></article>
+    <article><img src="/img/last-car.jpg" loading="lazy" alt="A low-resolution PS1-style night train interior"><div><h3><a href="/games/last-car-terminus/">Last Car: Terminus</a></h3><p>A short spot-the-anomaly horror game. Try three stops in your browser.</p></div></article>
+    <article><img src="/img/galamay.jpg" loading="lazy" alt="Galamay banner: turn web AI chats like ChatGPT and Gemini into agents on your computer"><div><h3><a href="https://github.com/VoxDroid/Galamay">Galamay</a>, by VoxDroid</h3><p>Lets the AI chat you already use in your browser work on your computer: files, commands, Blender, Roblox Studio and any MCP server. It asks you first, and file changes can be undone. <a href="https://github.com/VoxDroid/Galamay/releases/latest">Latest release</a>.</p></div></article>
+  </div></div>
+</div></section>
+<section class="sec stock" id="shop-list"><div class="in">
+  <div class="sechead"><div><h2>Everything in stock</h2><p>Names open the full page with pictures and every store. Prices go straight to a store.</p></div></div>
+  <div class="groups"><section><h3>PS1-style 3D kits for horror games</h3><table><tr><td><a href="/kits/last-car/">LAST CAR</a><small>night train interior with 12 anomalies</small></td><td class="p"><a class="ticket" href="https://moirazenovis.itch.io/last-car-psx-train-kit" aria-label="LAST CAR, $6.99 on itch.io">$6.99</a><br><a href="https://moirazenovis.itch.io/last-car-free-sampler" aria-label="Free edition of LAST CAR">free edition</a></td></tr><tr><td><a href="/kits/last-car-terminus/">Last Car: Terminus</a><small>a spot-the-anomaly horror game you play in the browser</small></td><td class="p"><a href="/games/last-car-terminus/">Play it here</a></td></tr><tr><td><a href="/kits/quiet-hours/">QUIET HOURS</a><small>hotel corridor kit</small></td><td class="p"><a class="ticket" href="https://moirazenovis.itch.io/quiet-hours-psx-hotel-kit" aria-label="QUIET HOURS, $3.99 on itch.io">$3.99</a><br><a href="https://moirazenovis.itch.io/quiet-hours-free-sampler" aria-label="Free edition of QUIET HOURS">free edition</a></td></tr><tr><td><a href="/kits/yoru-mart/">YORU MART</a><small>convenience store kit</small></td><td class="p"><a class="ticket" href="https://moirazenovis.itch.io/yoru-mart-psx-konbini-kit" aria-label="YORU MART, $5.99 on itch.io">$5.99</a><br><a href="https://moirazenovis.itch.io/yoru-mart-free-sampler" aria-label="Free edition of YORU MART">free edition</a></td></tr><tr><td><a href="/kits/night-refill/">NIGHT REFILL</a><small>24-hour pharmacy, 35 models</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/OuYcD" aria-label="NIGHT REFILL, $4.99 on Payhip">$4.99</a><br><a href="https://payhip.com/b/NzlJd" aria-label="Free edition of NIGHT REFILL">free edition</a></td></tr><tr><td><a href="/kits/spin-cycle/">SPIN CYCLE</a><small>24-hour laundromat, 35 models</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/i7ZHc" aria-label="SPIN CYCLE, $4.99 on Payhip">$4.99</a><br><a href="https://payhip.com/b/BfFek" aria-label="Free edition of SPIN CYCLE">free edition</a></td></tr><tr><td><a href="/kits/sublevel/">SUBLEVEL</a><small>215 retro FPS textures with PK3 and WADs</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/9O1UH" aria-label="SUBLEVEL, $7.99 on Payhip">$7.99</a><br><a href="https://payhip.com/b/AbntW" aria-label="Free edition of SUBLEVEL">free edition</a></td></tr><tr><td><a href="/kits/psx-commuter-props/">PSX Commuter Props</a><small>lost items and 6 anomalies</small></td><td class="p"><a class="ticket" href="https://moirazenovis.itch.io/psx-commuter-props" aria-label="PSX Commuter Props, $2.49 on itch.io">$2.49</a><br><a href="https://payhip.com/b/mdGw8" aria-label="Free edition of PSX Commuter Props">free edition</a></td></tr><tr><td><a href="/kits/second-look/">SECOND LOOK</a><small>anomaly texture pairs</small></td><td class="p"><a class="ticket" href="https://moirazenovis.itch.io/second-look-psx-anomaly-texture-pairs" aria-label="SECOND LOOK, $3.99 on itch.io">$3.99</a><br><a href="https://moirazenovis.itch.io/second-look-free-sampler" aria-label="Free edition of SECOND LOOK">free edition</a></td></tr></table></section><section><h3>Roblox kits</h3><table><tr><td><a href="/kits/cubbloom/">CUBBLOOM</a><small>32 rigged blocky pets, 14 eggs, props and scenery for Roblox</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/SG43D" aria-label="CUBBLOOM, $39.99 on Payhip">$39.99</a><br><a href="https://payhip.com/b/IxfVs" aria-label="Free edition of CUBBLOOM">free edition</a></td></tr><tr><td><a href="/kits/showrunner/">Showrunner</a><small>live events, schedules and an in-game admin panel for Roblox</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/NpqP1" aria-label="Showrunner, $9.99 on Payhip">$9.99</a><br><a href="https://payhip.com/b/jFeWm" aria-label="Free edition of Showrunner">free edition</a></td></tr><tr><td><a href="/kits/arcline/">Arcline</a><small>Roblox Studio plugin for smooth camera paths and cutscenes</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/Gpnur" aria-label="Arcline, $5.99 on Payhip">$5.99</a></td></tr></table></section><section><h3>Godot effects and shaders</h3><table><tr><td><a href="/kits/lowburn/">LOWBURN</a><small>38 retro PSX-style effects for Godot 4</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/bwEaN" aria-label="LOWBURN, $7.99 on Payhip">$7.99</a><br><a href="https://payhip.com/b/c6ywi" aria-label="Free edition of LOWBURN">free edition</a></td></tr><tr><td><a href="/kits/tapehall/">Tapehall</a><small>camcorder and VHS shaders for Godot 4</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/V0GhQ" aria-label="Tapehall, $9.99 on Payhip">$9.99</a><br><a href="https://payhip.com/b/0WteH" aria-label="Free edition of Tapehall">free edition</a></td></tr><tr><td><a href="/kits/skyglow/">SKYGLOW</a><small>27 night skyboxes, 4K and PSX</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/qN6J4" aria-label="SKYGLOW, $5.99 on Payhip">$5.99</a><br><a href="https://payhip.com/b/cZxTU" aria-label="Free edition of SKYGLOW">free edition</a></td></tr></table></section><section><h3>Tools for Ren&#x27;Py and more</h3><table><tr><td><a href="/kits/loupe/">Loupe</a><small>detective scenes, case file and deduction board for Ren&#x27;Py 8</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/8y9bP" aria-label="Loupe, $7.99 on Payhip">$7.99</a><br><a href="https://payhip.com/b/kQdV9" aria-label="Free edition of Loupe">free edition</a></td></tr><tr><td><a href="/kits/pipstack/">PIPSTACK</a><small>pixel playing cards and a Godot 4 card kit</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/JdYuc" aria-label="PIPSTACK, $7.99 on Payhip">$7.99</a><br><a href="https://payhip.com/b/48HOR" aria-label="Free edition of PIPSTACK">free edition</a></td></tr></table></section><section><h3>3D models, textures and 2D assets</h3><table><tr><td><a href="/kits/hookset/">HOOKSET</a><small>29 rigged, animated fish for fishing games</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/XVz8q" aria-label="HOOKSET, $12.99 on Payhip">$12.99</a><br><a href="https://payhip.com/b/OgxFf" aria-label="Free edition of HOOKSET">free edition</a></td></tr><tr><td><a href="/kits/five-forges/">FIVE FORGES</a><small>40 tiered stylized weapons, GLB, FBX and OBJ</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/qTcXm" aria-label="FIVE FORGES, $11.99 on Payhip">$11.99</a><br><a href="https://payhip.com/b/XiNux" aria-label="Free edition of FIVE FORGES">free edition</a></td></tr><tr><td><a href="/kits/lay-figure/">LAY FIGURE</a><small>8-direction top-down character template, 58 animations</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/IJRqk" aria-label="LAY FIGURE, $7.99 on Payhip">$7.99</a><br><a href="https://payhip.com/b/hGHFI" aria-label="Free edition of LAY FIGURE">free edition</a></td></tr><tr><td><a href="/kits/nipa/">NIPA</a><small>32 tropical PBR materials, 2K and 1K</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/Webz9" aria-label="NIPA, $7.99 on Payhip">$7.99</a><br><a href="https://payhip.com/b/DBhXf" aria-label="Free edition of NIPA">free edition</a></td></tr><tr><td><a href="/kits/gumdrop/">GUMDROP</a><small>229 cartoon icons for simulator and Roblox games</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/RAZ8V" aria-label="GUMDROP, $9.99 on Payhip">$9.99</a><br><a href="https://payhip.com/b/fJ62b" aria-label="Free edition of GUMDROP">free edition</a></td></tr><tr><td><a href="/kits/scuff/">SCUFF</a><small>38 pixel game-feel effects, Godot 4 ready</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/qub0j" aria-label="SCUFF, $6.99 on Payhip">$6.99</a><br><a href="https://payhip.com/b/fN5Tr" aria-label="Free edition of SCUFF">free edition</a></td></tr><tr><td><a href="/kits/beltwork/">BELTWORK</a><small>16x16 factory automation sprites</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/Rehf2" aria-label="BELTWORK, $6.99 on Payhip">$6.99</a><br><a href="https://payhip.com/b/grqoy" aria-label="Free edition of BELTWORK">free edition</a></td></tr><tr><td><a href="/kits/tollgate/">Tollgate</a><small>pixel font with 685 characters, 54 languages</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/0cjEU" aria-label="Tollgate, $6 on Payhip">$6</a><br><a href="https://payhip.com/b/0vt8q" aria-label="Free edition of Tollgate">free edition</a></td></tr></table></section><section><h3>Money and planning spreadsheets</h3><table><tr><td><a href="/kits/tax-tracker-2027/">Freelancer Quarterly Tax Tracker 2027</a><small>what to set aside from each payment and pay each quarter</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/H2wm6" aria-label="Freelancer Quarterly Tax Tracker 2027, $9 on Payhip">$9</a></td></tr><tr><td><a href="/kits/tax-prep-organizer-2026/">Freelancer Tax Prep Organizer 2026</a><small>Schedule C totals, 1099 check, mileage and home office</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/f1zEW" aria-label="Freelancer Tax Prep Organizer 2026, $12 on Payhip">$12</a></td></tr><tr><td><a href="/kits/payer-tracker-2026/">1099-NEC Payer Tracker 2026</a><small>which contractors reach $2,000 and which W-9s are missing</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/MILeU" aria-label="1099-NEC Payer Tracker 2026, $8 on Payhip">$8</a></td></tr><tr><td><a href="/kits/file-2026-plan-2027/">File 2026 + Plan 2027</a><small>the organizer and the tracker together</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/O9lGZ" aria-label="File 2026 + Plan 2027, $17 on Payhip">$17</a></td></tr><tr><td><a href="/kits/tax-bundle-3/">Freelancer &amp; Small Business Tax Sheets 2026-2027 (Bundle)</a><small>all three tax spreadsheets</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/nuOYw" aria-label="Freelancer &amp; Small Business Tax Sheets 2026-2027 (Bundle), $22 on Payhip">$22</a></td></tr><tr><td><a href="/kits/launch-ledger/">Launch Ledger</a><small>Steam wishlists to launch sales, payouts and break-even month</small></td><td class="p"><a class="ticket" href="https://payhip.com/b/GouPk" aria-label="Launch Ledger, $9 on Payhip">$9</a></td></tr></table></section></div>
+</div></section>
+<section class="call" id="contact"><div class="in">
   <h2>Have a small job?</h2>
   <p>Send a short description, a sample file if you have one, and your deadline. I'll reply with what I'd build, how I'd test it, and a fixed price.</p>
-  <p><a href="mailto:moirazenovis@gmail.com">moirazenovis@gmail.com</a> · <a href="https://bsky.app/profile/moirazenovis.bsky.social">Bluesky</a> · <a href="https://github.com/MoiraZenovis">GitHub</a> · <a href="https://ko-fi.com/moirazenovis">Ko-fi</a></p>
-</section>
-
-<footer>© 2026 Moira.</footer>
-</div>
-<script>if(Date.now()<Date.parse("2027-01-04T16:00:00Z"))document.querySelectorAll("[data-sale]").forEach(e=>e.hidden=false)</script>
+  <p class="mail"><a class="mail" href="mailto:moirazenovis@gmail.com">moirazenovis@gmail.com</a></p>
+  <p><a href="https://bsky.app/profile/moirazenovis.bsky.social">Bluesky</a>, <a href="https://moirazenovis.itch.io">itch.io</a>, <a href="https://github.com/MoiraZenovis">GitHub</a>, <a href="https://ko-fi.com/moirazenovis">Ko-fi</a></p>
+</div></section>
+</main>
+<script type="module" src="/home.js"></script>
+<footer><div class="in">Questions before you buy? <a href="mailto:moirazenovis@gmail.com">moirazenovis@gmail.com</a><br><a href="/">Home</a> &nbsp; <a href="/kits/">All kits</a> &nbsp; <a href="/work/">Custom work</a> &nbsp; <a href="/quarterly/">Tax calculator</a></div></footer>
+<script>if(Date.now()<Date.parse("2027-01-04T16:00:00Z"))document.querySelectorAll("[data-sale]").forEach(e=>e.hidden=false);document.querySelectorAll("[data-until]").forEach(e=>e.hidden=Date.now()>Date.parse(e.dataset.until))</script>
 </body>
 </html>

@@ -10,90 +10,32 @@
 <meta property="og:description" content="Small fixed-price jobs from $7: PS1-style game props, spreadsheet fixes, PDF to Excel, slide cleanup, Godot effects, Roblox modules and Python scripts.">
 <meta property="og:url" content="https://moirazenovis.github.io/work/">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0e4a3c">
+<meta property="og:image" content="https://moirazenovis.github.io/img/shop.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png">
-<style>:root{--bg:#f4efe8;--card:#fffdf9;--ink:#1f1d1a;--muted:#6b645a;--rule:#e2d9cc;--accent:#1f5f46;--accent2:#b5482f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--accent)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header{display:flex;align-items:center;gap:14px;padding:28px 0 8px}
-header img{width:52px;height:52px;border-radius:50%}
-header b{font-size:18px}
-header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
-header nav a{color:var(--muted);text-decoration:none}
-.hero{padding:42px 0 26px}
-.hero h1{font:400 clamp(32px,5vw,52px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 16px;max-width:820px}
-.hero p{font-size:18px;color:var(--muted);max-width:680px;margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tags span{background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:4px 12px;font-size:14px}
-h2{font:400 28px/1.2 Georgia,serif;margin:46px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule);background:#ddd}
-.card img.wide{object-fit:contain;object-position:center;background:#f4eee2}
-.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{margin:0;font-size:19px}
-.card .kind{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
-.card p{margin:0;color:#3d3933}
-.card ul{margin:0;padding-left:18px;color:#3d3933;font-size:15px}
-.card .links{margin-top:auto;padding-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-weight:600}
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-@media(max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.svc{grid-template-columns:1fr}}
-.svc div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
-.svc h3{margin:0 0 6px;font-size:17px}
-.svc p{margin:0;font-size:15px;color:#3d3933}
-.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media(max-width:900px){.shop{grid-template-columns:1fr}}
-.shop div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
-.shop h3{margin:0 0 8px;font-size:17px}
-.shop ul{margin:0;padding-left:18px;font-size:15px;color:#3d3933}
-.shop li{margin:5px 0}
-.shop .free{color:var(--muted);font-size:14px}
-ol.qa{padding-left:20px;max-width:760px}
-ol.qa li{margin:6px 0}
-.contact{background:var(--accent);color:#fff;border-radius:16px;padding:28px;margin:46px 0}
-.contact a{color:#fff}
-.contact h2{margin:0 0 8px;color:#fff}
-footer{color:var(--muted);font-size:14px;padding:10px 0 40px}
-@media(max-width:600px){header nav{gap:12px;font-size:14px}header nav a:nth-child(3){display:none}header b{display:none}.contact{padding:22px}}
-img{max-width:100%}
-header a.home{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
-.crumb{font-size:14px;color:var(--muted);margin:18px 0 0}
-.prod h1{font:400 clamp(28px,4vw,42px)/1.15 Georgia,serif;margin:10px 0 12px}
-.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 20px}
-.prod img{display:block;height:auto;border-radius:12px;border:1px solid var(--rule)}
-.buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
-.buy a{background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
-.buy a.alt{background:var(--card);color:var(--accent);border:1px solid var(--rule)}
-.text{max-width:760px}
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
-@media(max-width:720px){.shots{grid-template-columns:1fr}}
-.free{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin:26px 0;max-width:760px}
-.free h2{margin:0 0 8px;font-size:22px}
-.card h3 a{color:inherit;text-decoration:none}
-</style>
+<link rel="preload" as="font" type="font/woff" href="/fonts/tollgate-demo.woff" crossorigin>
+<link rel="stylesheet" href="/site.css?v=c5b35e2d">
 </head>
 <body>
-<div class="wrap">
-<header>
-  <a class="home" href="/"><img src="/img/avatar.png" alt="Moira logo: a gold M on a dark circle"><b>Moira</b></a>
-  <nav><a href="/kits/">All kits</a><a href="/work/">Custom work</a><a href="/quarterly/">Tax calculator</a><a href="/#contact">Contact</a></nav>
-</header>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="fascia"><header class="in bar">
+  <a class="home" href="/"><img src="/img/avatar.png" width="40" height="40" alt="">Moira</a>
+  <nav aria-label="Main"><a href="/kits/">Kits</a><a href="/work/">Custom work</a><a href="/quarterly/">Tax calculator</a><a href="/#contact">Contact</a></nav>
+</header></div>
+<div class="wrap" id="main">
 
 <main><p class="crumb"><a href="/">Moira</a> / Custom work</p>
-<section class="hero" style="padding:14px 0 6px"><h1>Custom work</h1><p>Fixed prices and a clear scope. You see a preview within 3 days and get final files within 5, with one round of revisions included.</p></section>
+<section class="hero"><h1>Custom work</h1><p>Fixed prices and a clear scope. You see a preview within 3 days and get final files within 5, with one round of revisions included.</p></section>
 <h2>Small jobs</h2>
-<div class="grid"><article class="card"><a href="/work/props-1/"><img loading="lazy" src="/work/props-1/0.jpg" alt="One Custom Low-Poly Game Prop"></a><div class="body"><span class="kind">$7</span><h3><a href="/work/props-1/">One Custom Low-Poly Game Prop</a></h3><p>One static PS1-style prop for your game, made to your reference, in GLB, FBX and OBJ. A small way to try my work before ordering a set.</p></div></article><article class="card"><a href="/work/sheet-fix/"><img loading="lazy" src="/work/sheet-fix/0.jpg" alt="Fix One Excel or Google Sheets Problem"></a><div class="body"><span class="kind">$10</span><h3><a href="/work/sheet-fix/">Fix One Excel or Google Sheets Problem</a></h3><p>One thing in your spreadsheet is broken or wrong: an error, a total that does not add up, a formula you cannot get to work. I find the cause, fix it and tell you what it was.</p></div></article><article class="card"><a href="/work/pdf-to-sheet/"><img loading="lazy" src="/work/pdf-to-sheet/0.jpg" alt="PDF, Scan or Photo to Excel: Up to 5 Pages"></a><div class="body"><span class="kind">$10</span><h3><a href="/work/pdf-to-sheet/">PDF, Scan or Photo to Excel: Up to 5 Pages</a></h3><p>Tables stuck in a PDF, a scan or a photo, typed out as a clean spreadsheet you can sort, filter and add up.</p></div></article><article class="card"><a href="/work/slides/"><img loading="lazy" src="/work/slides/0.jpg" alt="Slide Deck Cleanup: Up to 8 Slides"></a><div class="body"><span class="kind">$20</span><h3><a href="/work/slides/">Slide Deck Cleanup: Up to 8 Slides</a></h3><p>Your rough slides, made clear and consistent: one layout system, readable text and real, editable charts.</p></div></article></div>
+<ul class="shelf wide"><li><a class="pic" href="/work/props-1/" tabindex="-1"><img loading="lazy" src="/work/props-1/0.jpg" alt="One Custom Low-Poly Game Prop"></a><div class="edge"><span class="ticket">$7</span></div><div class="what"><h3><a href="/work/props-1/">One Custom Low-Poly Game Prop</a></h3><p>One static PS1-style prop for your game, made to your reference, in GLB, FBX and OBJ. A small way to try my work before ordering a set.</p></div></li><li><a class="pic" href="/work/sheet-fix/" tabindex="-1"><img loading="lazy" src="/work/sheet-fix/0.jpg" alt="Fix One Excel or Google Sheets Problem"></a><div class="edge"><span class="ticket">$10</span></div><div class="what"><h3><a href="/work/sheet-fix/">Fix One Excel or Google Sheets Problem</a></h3><p>One thing in your spreadsheet is broken or wrong: an error, a total that does not add up, a formula you cannot get to work. I find the cause, fix it and tell you what it was.</p></div></li><li><a class="pic" href="/work/pdf-to-sheet/" tabindex="-1"><img loading="lazy" src="/work/pdf-to-sheet/0.jpg" alt="PDF, Scan or Photo to Excel: Up to 5 Pages"></a><div class="edge"><span class="ticket">$10</span></div><div class="what"><h3><a href="/work/pdf-to-sheet/">PDF, Scan or Photo to Excel: Up to 5 Pages</a></h3><p>Tables stuck in a PDF, a scan or a photo, typed out as a clean spreadsheet you can sort, filter and add up.</p></div></li><li><a class="pic" href="/work/slides/" tabindex="-1"><img loading="lazy" src="/work/slides/0.jpg" alt="Slide Deck Cleanup: Up to 8 Slides"></a><div class="edge"><span class="ticket">$20</span></div><div class="what"><h3><a href="/work/slides/">Slide Deck Cleanup: Up to 8 Slides</a></h3><p>Your rough slides, made clear and consistent: one layout system, readable text and real, editable charts.</p></div></li></ul>
 <h2>Game assets</h2>
-<div class="grid"><article class="card"><a href="/work/props-5/"><img loading="lazy" src="/work/props-5/0.jpg" alt="Custom Low-Poly Game Props: 5-Piece Set"></a><div class="body"><span class="kind">$25</span><h3><a href="/work/props-5/">Custom Low-Poly Game Props: 5-Piece Set</a></h3><p>Five static PS1-style props, with colors and proportions matched to your game and ready to import.</p></div></article><article class="card"><a href="/work/props-10/"><img loading="lazy" src="/work/props-10/0.jpg" alt="Custom Low-Poly Game Props: 10-Piece Set"></a><div class="body"><span class="kind">$45</span><h3><a href="/work/props-10/">Custom Low-Poly Game Props: 10-Piece Set</a></h3><p>Ten static PS1-style props in one consistent style, enough to dress a small scene.</p></div></article><article class="card"><a href="/work/icon-set/"><img loading="lazy" src="/work/icon-set/0.jpg" alt="Custom Game Icon Set: 12 Icons"></a><div class="body"><span class="kind">$25</span><h3><a href="/work/icon-set/">Custom Game Icon Set: 12 Icons</a></h3><p>Twelve matching icons for your inventory, shop or menus, delivered as scalable SVG and ready-to-use PNG.</p></div></article><article class="card"><a href="/work/godot-effect/"><img loading="lazy" src="/work/godot-effect/0.jpg" alt="Custom Godot 4 Shader or Visual Effect"></a><div class="body"><span class="kind">$35</span><h3><a href="/work/godot-effect/">Custom Godot 4 Shader or Visual Effect</a></h3><p>One shader or particle effect built for your Godot 4 project, with settings you can adjust in the Inspector.</p></div></article><article class="card"><a href="/work/roblox-module/"><img loading="lazy" src="/work/roblox-module/0.jpg" alt="Custom Roblox Studio Script Module"></a><div class="body"><span class="kind">$45</span><h3><a href="/work/roblox-module/">Custom Roblox Studio Script Module</a></h3><p>One self-contained Luau system for your Roblox experience, organized so your team can read and extend it.</p></div></article></div>
+<ul class="shelf wide"><li><a class="pic" href="/work/props-5/" tabindex="-1"><img loading="lazy" src="/work/props-5/0.jpg" alt="Custom Low-Poly Game Props: 5-Piece Set"></a><div class="edge"><span class="ticket">$25</span></div><div class="what"><h3><a href="/work/props-5/">Custom Low-Poly Game Props: 5-Piece Set</a></h3><p>Five static PS1-style props, with colors and proportions matched to your game and ready to import.</p></div></li><li><a class="pic" href="/work/props-10/" tabindex="-1"><img loading="lazy" src="/work/props-10/0.jpg" alt="Custom Low-Poly Game Props: 10-Piece Set"></a><div class="edge"><span class="ticket">$45</span></div><div class="what"><h3><a href="/work/props-10/">Custom Low-Poly Game Props: 10-Piece Set</a></h3><p>Ten static PS1-style props in one consistent style, enough to dress a small scene.</p></div></li><li><a class="pic" href="/work/icon-set/" tabindex="-1"><img loading="lazy" src="/work/icon-set/0.jpg" alt="Custom Game Icon Set: 12 Icons"></a><div class="edge"><span class="ticket">$25</span></div><div class="what"><h3><a href="/work/icon-set/">Custom Game Icon Set: 12 Icons</a></h3><p>Twelve matching icons for your inventory, shop or menus, delivered as scalable SVG and ready-to-use PNG.</p></div></li><li><a class="pic" href="/work/godot-effect/" tabindex="-1"><img loading="lazy" src="/work/godot-effect/0.jpg" alt="Custom Godot 4 Shader or Visual Effect"></a><div class="edge"><span class="ticket">$35</span></div><div class="what"><h3><a href="/work/godot-effect/">Custom Godot 4 Shader or Visual Effect</a></h3><p>One shader or particle effect built for your Godot 4 project, with settings you can adjust in the Inspector.</p></div></li><li><a class="pic" href="/work/roblox-module/" tabindex="-1"><img loading="lazy" src="/work/roblox-module/0.jpg" alt="Custom Roblox Studio Script Module"></a><div class="edge"><span class="ticket">$45</span></div><div class="what"><h3><a href="/work/roblox-module/">Custom Roblox Studio Script Module</a></h3><p>One self-contained Luau system for your Roblox experience, organized so your team can read and extend it.</p></div></li></ul>
 <h2>Data, tools and websites</h2>
-<div class="grid"><article class="card"><a href="/work/workbook/"><img loading="lazy" src="/work/workbook/0.jpg" alt="Custom Excel or Google Sheets Workbook"></a><div class="body"><span class="kind">$40</span><h3><a href="/work/workbook/">Custom Excel or Google Sheets Workbook</a></h3><p>A formula-driven workbook for one job: a tracker, a calculator or a dashboard that stays correct as your numbers change.</p></div></article><article class="card"><a href="/work/data-report/"><img loading="lazy" src="/work/data-report/0.jpg" alt="Data Cleanup and Chart Report"></a><div class="body"><span class="kind">$35</span><h3><a href="/work/data-report/">Data Cleanup and Chart Report</a></h3><p>Send a messy CSV or Excel export and get back clean data, the key figures and clear charts.</p></div></article><article class="card"><a href="/work/automation/"><img loading="lazy" src="/work/automation/0.jpg" alt="Custom Python Automation Script"></a><div class="body"><span class="kind">$45</span><h3><a href="/work/automation/">Custom Python Automation Script</a></h3><p>One repetitive file task, handled by a script you can run yourself: rename, convert, merge, validate or report.</p></div></article><article class="card"><a href="/work/one-page-site/"><img loading="lazy" src="/work/one-page-site/0.jpg" alt="One-Page Business or Portfolio Website"></a><div class="body"><span class="kind">$75</span><h3><a href="/work/one-page-site/">One-Page Business or Portfolio Website</a></h3><p>A fast, mobile-friendly page that explains what you do and tells visitors how to reach you.</p></div></article></div>
+<ul class="shelf wide"><li><a class="pic" href="/work/workbook/" tabindex="-1"><img loading="lazy" src="/work/workbook/0.jpg" alt="Custom Excel or Google Sheets Workbook"></a><div class="edge"><span class="ticket">$40</span></div><div class="what"><h3><a href="/work/workbook/">Custom Excel or Google Sheets Workbook</a></h3><p>A formula-driven workbook for one job: a tracker, a calculator or a dashboard that stays correct as your numbers change.</p></div></li><li><a class="pic" href="/work/data-report/" tabindex="-1"><img loading="lazy" src="/work/data-report/0.jpg" alt="Data Cleanup and Chart Report"></a><div class="edge"><span class="ticket">$35</span></div><div class="what"><h3><a href="/work/data-report/">Data Cleanup and Chart Report</a></h3><p>Send a messy CSV or Excel export and get back clean data, the key figures and clear charts.</p></div></li><li><a class="pic" href="/work/automation/" tabindex="-1"><img loading="lazy" src="/work/automation/0.jpg" alt="Custom Python Automation Script"></a><div class="edge"><span class="ticket">$45</span></div><div class="what"><h3><a href="/work/automation/">Custom Python Automation Script</a></h3><p>One repetitive file task, handled by a script you can run yourself: rename, convert, merge, validate or report.</p></div></li><li><a class="pic" href="/work/one-page-site/" tabindex="-1"><img loading="lazy" src="/work/one-page-site/0.jpg" alt="One-Page Business or Portfolio Website"></a><div class="edge"><span class="ticket">$75</span></div><div class="what"><h3><a href="/work/one-page-site/">One-Page Business or Portfolio Website</a></h3><p>A fast, mobile-friendly page that explains what you do and tells visitors how to reach you.</p></div></li></ul>
 <h2>More 3D samples</h2><div class="text"><ul><li><a href="/samples/animated-creature/">Animated creatures, live in three.js</a>: rigged GLB files with idle, walk and attack clips you can play in the browser.</li><li><a href="/samples/low-poly-islands/">Low-poly learning islands</a>: a small mobile scene with one material, files included.</li></ul><p>Need something like these? Larger jobs are quoted in writing first: <a href="mailto:moirazenovis@gmail.com">moirazenovis@gmail.com</a>.</p></div>
-<h2>Terms on every order</h2><div class="text"><p><b>Scope.</b> Each order covers what its listing describes. Larger or different work is quoted in writing before it starts.</p><p><b>Delivery.</b> You receive a preview within 3 days of sending everything needed, and final files within 5 days of that same day, not counting time spent waiting for your feedback.</p><p><b>Revisions.</b> One round, requested at the preview, is included. Further changes are quoted first.</p><p><b>Cancellations and refunds.</b> Cancel before the preview for a full refund. If the preview does not match the agreed brief and one revision does not fix it, you receive a full refund. After final delivery, I correct anything that does not match the agreed brief if you tell me within 3 days.</p><p><b>Use.</b> You may use the delivered work in personal and commercial projects. Please do not resell models, textures, icons or code I made on their own. Your own data, text and slides stay yours.</p><p><b>Confidentiality.</b> Your files are used only to complete your order, which can include processing them with AI-assisted tools. Please remove passwords, payment details and personal data before sending them.</p><p><b>How work is made.</b> I use AI-assisted tools in production, including for the scripts that build models, textures and icons, and for code, formulas and written text. Every file is then tested and checked against your brief before delivery.</p></div></main>
-<footer>Questions before you buy? <a href="mailto:moirazenovis@gmail.com">moirazenovis@gmail.com</a> · <a href="/">Home</a> · <a href="/kits/">All kits</a> · <a href="/work/">Custom work</a></footer>
-</div>
-<script>if(Date.now()<Date.parse("2027-01-04T16:00:00Z"))document.querySelectorAll("[data-sale]").forEach(e=>e.hidden=false)</script>
+<h2>Terms on every order</h2><div class="text"><p><b>Scope.</b> Each order covers what its listing describes. Larger or different work is quoted in writing before it starts.</p><p><b>Delivery.</b> You receive a preview within 3 days of sending everything needed, and final files within 5 days of that same day, not counting time spent waiting for your feedback.</p><p><b>Revisions.</b> One round, requested at the preview, is included. Further changes are quoted first.</p><p><b>Cancellations and refunds.</b> Cancel before the preview for a full refund. If the preview does not match the agreed brief and one revision does not fix it, you receive a full refund. After final delivery, I correct anything that does not match the agreed brief if you tell me within 3 days.</p><p><b>Use.</b> You may use the delivered work in personal and commercial projects. Please do not resell models, textures, icons or code I made on their own. Your own data, text and slides stay yours.</p><p><b>Confidentiality.</b> Your files are used only to complete your order, which can include processing them with AI-assisted tools. Please remove passwords, payment details and personal data before sending them.</p><p><b>How work is made.</b> I use AI-assisted tools in production, including for the scripts that build models, textures and icons, and for code, formulas and written text. Every file is then tested and checked against your brief before delivery.</p></div></main></div>
+<footer><div class="in">Questions before you buy? <a href="mailto:moirazenovis@gmail.com">moirazenovis@gmail.com</a><br><a href="/">Home</a> &nbsp; <a href="/kits/">All kits</a> &nbsp; <a href="/work/">Custom work</a> &nbsp; <a href="/quarterly/">Tax calculator</a></div></footer>
+<script>if(Date.now()<Date.parse("2027-01-04T16:00:00Z"))document.querySelectorAll("[data-sale]").forEach(e=>e.hidden=false);document.querySelectorAll("[data-until]").forEach(e=>e.hidden=Date.now()>Date.parse(e.dataset.until))</script>
 </body>
 </html>
