@@ -40,6 +40,7 @@ main.prod>h1,.hero h1{max-width:900px}
 .intro .buy{margin:26px 0 16px}
 .moving{margin:0 0 34px;background:#111}
 .moving img{display:block;width:100%}
+.film{margin:0 0 34px}.film video{display:block;width:100%;height:auto;background:#08080c}.film figcaption{font-size:16px;color:var(--muted);padding-top:8px}
 .hero{padding:0 0 30px}
 .hero p,.lead{font-size:21px;line-height:1.45;max-width:36em;margin:14px 0 0}
 main h2{margin-top:48px}
