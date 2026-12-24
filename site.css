@@ -27,6 +27,7 @@ p{margin:0 0 14px}
 .bar .home img{width:40px;height:40px;border-radius:50%}
 .bar nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .bar nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.bar nav .lg{white-space:pre}
 .bar nav a:hover{text-decoration:underline}
 main{display:block;padding-bottom:64px}
 main:has(>.call:last-child){padding-bottom:0}
@@ -177,7 +178,7 @@ footer a{color:#fff;display:inline-block;padding:4px 0}
 @media(max-width:900px){.shelf{grid-template-columns:repeat(2,1fr)}.menu,.stock .groups{columns:1}.two,.money .cols{grid-template-columns:1fr;gap:44px}.intro{grid-template-columns:1fr;gap:20px}.show .big,.show .small,.show figure{grid-column:1/-1}}
 @media(max-width:620px){
 body{font-size:17px}.wrap,.in{padding:0 18px}
-.bar{padding-top:6px;padding-bottom:4px}.bar nav{width:100%;justify-content:space-between;gap:0 12px}.bar nav a{font-size:17px}.bar .home{margin:0}
+.bar{padding-top:6px;padding-bottom:4px}.bar nav{width:100%;justify-content:space-between;gap:0 12px}.bar nav a{font-size:17px}.bar nav .lg{display:none}.bar .home{margin:0}
 .top h1,.sechead h2,.call h2{font-size:36px}h1,h2{font-size:24px}main.prod>h1,.hero h1{font-size:36px;overflow-wrap:anywhere}.top h1{padding:4px 0 12px}
 .hero p,.lead,.sechead p,.call p{font-size:19px}
 .sec,.call{padding:48px 0}
