@@ -41,7 +41,7 @@ main.prod>h1,.hero h1{max-width:900px}
 .intro .buy{margin:26px 0 16px}
 .moving{margin:0 0 34px;background:#111}
 .moving img{display:block;width:100%}
-.film{margin:0 0 34px}.film video{display:block;width:100%;height:auto;background:#08080c}.film figcaption{font-size:16px;color:var(--muted);padding-top:8px}
+.film{margin:0 0 34px}.film video,.film iframe,.film img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#08080c}.film a{display:block;position:relative}.film a span{position:absolute;inset:0;margin:auto;width:88px;height:62px;border-radius:16px;background:rgba(8,8,12,.82);transition:background .15s}.film a:hover span,.film a:focus-visible span{background:#e0402f}.film a span:after{content:"";position:absolute;left:35px;top:17px;border-left:24px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}.film figcaption{font-size:16px;color:var(--muted);padding-top:8px}
 .hero{padding:0 0 30px}
 .hero p,.lead{font-size:21px;line-height:1.45;max-width:36em;margin:14px 0 0}
 main h2{margin-top:48px}
