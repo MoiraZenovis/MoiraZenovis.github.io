@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LAST ORDER, 3:33</title>
+<style>
+html,body{margin:0;height:100%;background:#05060a;color:#e9e6dc;overflow:hidden;font:16px/1.5 ui-monospace,Consolas,"Courier New",monospace}
+#canvas{display:block;outline:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#05060a;text-align:center;padding:20px}
+#bar{width:min(420px,70vw);height:14px;border:2px solid #6d7288;padding:2px}
+#fill{height:100%;width:0;background:#e9e6dc}
+#msg{max-width:46ch;margin:0;white-space:pre-line}
+canvas.fixed{width:min(100vw,177.778vh)!important;height:min(100vh,56.25vw)!important;position:absolute;inset:0;margin:auto}
+</style>
+<script>
+// Godot builds each material once with every feature on, then again with only what the scene needs, and draws with the second one.
+// These lines switch the features off in the first version, so it compiles in no time. It is told apart by the missing DISABLE_LIGHTMAP
+// line: this game has no lightmaps, so every version that is drawn has that line.
+(()=>{const G=WebGL2RenderingContext.prototype,o=G.shaderSource,X=['LIGHTMAP','LIGHT_AREA','LIGHT_DIRECTIONAL','LIGHT_OMNI','LIGHT_SPOT','FOG'].map(x=>'#define DISABLE_'+x+'\n').join('');
+G.shaderSource=function(s,t){if(t.includes('DISABLE_LIGHTMAP')&&t.includes('#define BASE_PASS')&&!t.includes('#define DISABLE_LIGHTMAP')){const i=t.indexOf('\n',t.indexOf('#version'))+1;t=t.slice(0,i)+X+t.slice(i)}return o.call(this,s,t)}})();
+</script>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This game needs a browser with canvas.</canvas>
+<div id="load" role="status"><div id="bar"><div id="fill"></div></div><p id="msg">Loading</p></div>
+<noscript>This game needs JavaScript.</noscript>
+<script src="../../godot48/godot.js"></script>
+<script>
+const C={"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"../../godot48/godot","mainPack":"index.pck","experimentalVK":false,"fileSizes":{"index.pck":4541040,"../../godot48/godot.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},L=document.getElementById('load'),F=document.getElementById('fill'),M=document.getElementById('msg');
+const WAIT='wait half'.includes('wait');
+// pixel art: drawn at the next whole step of 480x270 and shrunk to fit, so there is no black border
+addEventListener('blur',()=>window.gameBlur&&window.gameBlur());
+addEventListener('focus',()=>document.getElementById('canvas').focus());      // after the page's Full screen button the keys must reach the game
+if('wait half'.includes('half')){const c=document.getElementById('canvas');c.className='fixed';c.width=960;c.height=540}      // the camcorder picture is drawn at 960x540 on every screen
+if('wait half'.includes('fixed')){const c=document.getElementById('canvas');c.className='fixed';const fit=()=>{const k=Math.min(8,Math.max(1,Math.ceil(Math.min(innerWidth/480,innerHeight/270)*devicePixelRatio-.02)));if(c.width!=480*k){c.width=480*k;c.height=270*k}};fit();addEventListener('resize',fit)}
+let on=0;window.gameReady=()=>{if(on)return;on=1;L.remove();document.getElementById('canvas').focus()};
+const fail=e=>{console.error(e);document.getElementById('bar').hidden=true;M.textContent='The game could not start in this browser.\n'+(e&&e.message||e)};
+const miss=Engine.getMissingFeatures({threads:false});
+if(miss.length)fail(miss.join('\n'));
+else new Engine(C).startGame({onProgress(a,b){if(a>0&&b>0){F.style.width=Math.min(100,a/b*100)+'%';M.textContent=a>=b?(WAIT?'Setting up the night.\nThe first time, this can take half a minute.':'Starting'):'Loading '+Math.round(a/b*100)+'%'}}}).then(()=>{if(!WAIT)gameReady();else setTimeout(gameReady,45000)},fail);
+</script>
+</body>
+</html>
+
